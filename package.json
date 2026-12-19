@@ -1,0 +1,32 @@
+{
+  "name": "visitinglink-full-crm",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.9.0"
+  },
+  "scripts": {
+    "predev": "node scripts/setup-local.mjs && node build.mjs",
+    "dev": "next dev",
+    "prebuild": "node build.mjs",
+    "build": "next build",
+    "start": "next start",
+    "test": "node build.mjs && node tests/workflow.mjs && node tests/payment.mjs && node tests/contacts.mjs && node tests/test-login.mjs",
+    "setup:local": "node scripts/setup-local.mjs"
+  },
+  "dependencies": {
+    "cloudinary": "^2.7.0",
+    "dotenv": "^18.0.10",
+    "mongodb": "^6.18.0",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,540 @@
+@media screen {
+@layer crmFinish {
+body.v68-ui{--vlui-paper:#fff;--vlui-page:#f8f8fb;--vlui-field:#fafafd;--vlui-ink:#22212c;--vlui-quiet:#676478;--vlui-line:#e5e4ec;--vlui-accent:#5435a5;--vlui-selection:#efebff;--vlui-action:#5636a7;--vlui-space:20px;accent-color:var(--vlui-accent)}
+body.v68-ui[data-theme=dark]{color-scheme:dark;--vlui-paper:#202128;--vlui-page:#14151a;--vlui-field:#2a2b35;--vlui-ink:#f4f3fa;--vlui-quiet:#c0bece;--vlui-line:#3c3d49;--vlui-accent:#cec0ff;--vlui-selection:#393154;--vlui-action:#684bb8}
+.appearance{display:grid!important;gap:6px;padding:10px;font-size:12px;font-weight:600}
+.appearance select{width:100%!important;min-height:38px!important}
+:is(.modal,dialog,.bill-studio-page,.vl-catalog,.crm-profile-options,.desk-toolbar,.vlReview,.vlInbox,.sales-head,.boardtop) :is(input:not([type=checkbox],[type=radio],[type=file],[type=color],[type=range]),textarea,select){box-sizing:border-box!important;min-width:0!important;max-width:100%!important;min-height:40px!important;padding:9px 11px!important;border:1px solid var(--vlui-line)!important;border-radius:10px!important;background:var(--vlui-field)!important;color:var(--vlui-ink)!important;line-height:1.35!important}
+body.v68-ui :focus-visible{outline:2px solid var(--vlui-accent)!important;outline-offset:2px!important}
+.modal-backdrop{padding:var(--vlui-space)!important;box-sizing:border-box!important}
+.modal-backdrop .modal{border-radius:20px!important;max-height:calc(100dvh - 2 * var(--vlui-space))!important;display:flex!important;flex-direction:column!important;padding:0!important;overflow:hidden!important;min-height:0!important;height:auto!important}
+.modal :is(.modal-header,.modal-footer){padding:14px var(--vlui-space)!important;flex:none!important;gap:10px!important;align-items:center!important;border-color:var(--vlui-line)!important}
+.modal .modal-body{padding:var(--vlui-space)!important;min-height:0!important;overflow:auto!important;overscroll-behavior:contain}
+.modal :is(.modal-body,.modal-header,.modal-footer,.form-grid,.leadToolbar,.call-result)>*{min-width:0!important}
+.modal .form-grid,.modal .call-result{gap:12px!important}
+.modal :is(.field-wide,.vl-fold){grid-column:1/-1!important}
+.modal :is(.lead-requirements,.service-picker,.vl-fold,.vlReview){border-radius:12px!important;border:1px solid var(--vlui-line)!important;overflow-wrap:anywhere}
+.modal :is(.vl-fold>summary,.lead-requirements){padding:12px 14px!important}
+.modal .call-options{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+.modal .call-options button{width:100%!important;white-space:normal!important;padding:6px!important}
+:is(.modal-footer,.decision,.bill-studio-actions,.vlReview,.desk-toolbar,.softwarebar,.appointmentHead) button:not(.vlPick,.vl-arrow){min-height:38px!important;border-radius:10px!important}
+.modal .service-row{display:grid!important;grid-template-columns:1.45fr 1fr 1fr 1.1fr!important;align-items:center!important;padding:9px 12px!important;gap:4px!important}
+.modal .service-row>*{min-width:0!important;text-wrap:balance;white-space:normal!important}
+.modal .service-row>*:not(:first-child){text-align:center!important;justify-content:center!important}
+.modal .service-row input{width:17px!important;height:17px!important}
+:is(.sales-grid,.task-tiles,.web-panels,.web-charts,.bill-summary-grid,.vl-collection-kpis){gap:14px!important}
+:is(.desk-card,.web-panels>article,.web-charts>article,.task-tiles>article,.bill-option-card,.bill-total-card){border-radius:15px!important;border:1px solid var(--vlui-line)!important;box-shadow:none!important}
+:is(.desk-toolbar,.softwarebar,.sales-head,.appointmentHead,.bill-filter-line){align-items:center!important;gap:8px!important}
+:is(.desk-card,.modal,.bill-studio-page,.vlReview) button{box-sizing:border-box!important}
+body.v68-ui :is(.desk-actions button.call-cta,.decision button[aria-pressed=true],.day-switch button[aria-pressed=true],.sales-utils button[aria-pressed=true]){background:var(--vlui-selection)!important;color:var(--vlui-accent)!important;border-color:var(--vlui-line)!important}
+@media(max-width:760px){
+body.v68-ui{--vlui-space:14px}
+.modal-backdrop{padding:0!important;align-items:end!important}
+.modal-backdrop .modal{width:100%!important;max-width:100vw!important;max-height:96dvh!important;border-radius:20px 20px 0 0!important;margin:0!important}
+.modal .modal-footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))!important;flex-wrap:wrap!important}
+.modal .modal-header{max-height:35dvh!important;overflow:auto!important;align-items:flex-start!important}
+.modal .modal-header>div{flex:1!important}
+.modal .modal-body:has(.call-result){display:flex!important;flex-direction:column!important;gap:12px!important}
+.modal .modal-body:has(.call-result)>*{flex:none!important;width:100%!important;box-sizing:border-box!important}
+.modal .service-row{font-size:11px!important;padding:9px 6px!important;grid-template-columns:1.25fr 1fr 1fr 1fr!important}
+.modal .service-row>*{font-size:clamp(10px,2.8vw,12px)!important;overflow-wrap:anywhere!important}
+.modal .call-options,.modal .leadToolbar{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+.modal .leadToolbar :is(.projectShortcuts,.vl-work-actions){grid-column:1/-1!important;display:flex!important;gap:7px!important;margin:0!important}
+.modal .leadToolbar button:not(.wk-start,.vlPick){flex:1!important;min-height:36px!important;width:100%!important}
+.modal .leadToolbar button.wk-start{display:none!important}
+.modal .form-grid:not(.decision),.bill-studio-page :is(.bill-parties,.bill-upper-grid,.bill-payment-layout,.bill-bank-grid,.bill-meta-grid),.vl-catalog .catalogPair{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+.modal .form-grid>*{grid-column:1!important}
+.modal :is(input:not([type=checkbox],[type=radio]),textarea,select){font-size:16px!important}
+body.v68-ui #sales .sales-calendar .sales-utils{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:6px!important}
+body.v68-ui #sales .sales-calendar .sales-utils>*{grid-column:span 2!important;font-size:12px!important}
+body.v68-ui #sales .sales-calendar .sales-utils>:nth-child(n+4){grid-column:span 3!important}
+}
+}
+}
+@media screen {
+@layer crmFinish {
+body.v68-ui[data-theme=dark]{background:var(--vlui-page)!important;color:var(--vlui-ink)!important}
+body[data-theme=dark] :is(#vl-workspace,.wrap,.page,.desk-toolbar,.sales-head,.softwarebar,.appointmentHead,.bill-studio-page){background:var(--vlui-page)!important}
+body[data-theme=dark] :where(#vl-workspace,.modal,.vlInbox,.vlChoose,.vlReview,.vlInvite,.vl-catalog,.crm-profile-options,dialog) :where(div,span,p,small,b,strong,h1,h2,h3,h4,h5,label,summary,section,article,form,fieldset,legend,li,table,th,td,header,footer,details,aside,a,button,time,em,dl,dt,dd){color:var(--vlui-ink)!important;border-color:var(--vlui-line)!important;box-shadow:none!important}
+body[data-theme=dark] :where(#vl-workspace,.modal,.vlInbox,.vlChoose,.vlReview,.vlInvite,.vl-catalog,dialog) :where(div,section,article,form,fieldset,details,summary,table,thead,tbody,tr,th,td,header,footer,aside,dl,li,span:not(.vlFace)):where(:not(.modal-backdrop,.phoneVeil,.page,.wrap,.vl-rail,.vl-sections,.bill-studio-page,.modal,.crm-profile-options)){background-color:transparent!important}
+body[data-theme=dark] :is(#crm-header,.vl-rail-inner,.vl-sections,.crm-profile-options,.modal,dialog,.card,.desk-card,.desk-lead,.desk-empty,.modal-header,.modal-footer,.vlReview,.vl-catalog article,.web-panels>article,.web-charts>article,.task-tiles>article,.bill-table-wrap,.bill-party,.bill-total-card,.bill-option-card,.bill-items-section,.job,.panel,.vlChoose,.sales-more[open]>div,.vlInbox,.vlInvite,.popover,.menu,.dropdown,.sheet,#demo-notice){background:var(--vlui-paper)!important;color:var(--vlui-ink)!important;border-color:var(--vlui-line)!important}
+body[data-theme=dark] :is(#vl-workspace,.modal,dialog,.vlInbox,.vlInvite,.vlReview,.crm-profile-options) :is(button,select,input,textarea,option,.vl-fold>summary,.service-labels,.lead-requirements,.day-strip,.day-switch,.desk-tabs,th,.vlFace,.bill-rte,.desk-tag){background:var(--vlui-field)!important;color:var(--vlui-ink)!important;border-color:var(--vlui-line)!important}
+body[data-theme=dark] :is(#vl-workspace,.modal,dialog,.vlInbox,.vlInvite,.vlReview) :is(button.active,button[aria-current=page],button[aria-pressed=true],button.call-cta,.btn.dark,.button-primary,button[type=submit],button:hover,a:hover,.vlPrimary,.vlFace,.sales-more[open]>summary){background:var(--vlui-selection)!important;color:var(--vlui-accent)!important}
+body[data-theme=dark] :is(#vl-workspace,.modal,dialog) :is(small,time,.cardsub,.desk-note,.field-label,.muted){color:var(--vlui-quiet)!important}
+body[data-theme=dark] :is(#vl-workspace,.modal,dialog) :is(a,button span,button b){color:inherit!important}
+body[data-theme=dark] :is(#vl-workspace,.modal,dialog) :is(button.danger,.button-danger,.error){color:#ffabae!important}
+body[data-theme=dark] :is(input,textarea)::placeholder{color:#aaa9bd!important}
+body[data-theme=dark] #vl-workspace #sales .desk-lead[data-copied-once=yes]{background:#403624!important}
+body[data-theme=dark] #vl-workspace #sales .desk-lead[data-copied-once=yes][data-dial=called]{background:#1b3937!important}
+body[data-theme=dark] #vl-workspace #sales .desk-lead[data-copied-once=yes][data-follow=yes]{background:#342d49!important}
+body[data-theme=dark] .vl-home img{filter:brightness(0) invert(1)!important}
+body[data-theme=dark] :is(.modal-backdrop,.phoneVeil){background:rgba(4,5,10,.64)!important}
+body[data-theme=dark] :is(.crm-profile-options,.modal,dialog,.sales-more[open]>div){box-shadow:0 18px 64px #0006!important;border:1px solid var(--vlui-line)!important}
+}
+}
+@media screen {
+@layer crmFinish {
+body[data-theme=dark] #vl-workspace :is(.vl-home,.vl-home *,.desk-lead h3 button,.desk-lead button:not(.call-cta):not([aria-pressed=true]),.vl-sections button:not(.active):not(:hover),.day-strip button:not([aria-pressed=true]),.desk-tabs button:not([aria-pressed=true])){background:transparent!important}
+body[data-theme=dark] .vl-home .vl-wordmark-image img{filter:invert(1) hue-rotate(180deg)!important}
+body[data-theme=dark] #vl-workspace .desk-lead :is(.desk-name,.desk-call-state,.desk-phone,.desk-bottom,.desk-meta){background:transparent!important}
+body[data-theme=dark] #vl-workspace :is(.vl-greeter,.vl-greeter *){border-color:var(--vlui-ink)!important;filter:none!important}
+body[data-theme=dark] #vl-workspace :is(.service-picker,.service-row,.lead-requirements,.vl-fold,.vl-lead-tags,.call-result) {border-color:var(--vlui-line)!important}
+body[data-theme=dark] #vl-workspace .service-row label{background:none!important}
+body[data-theme=dark] #vl-workspace .service-row input{accent-color:#9569de!important}
+body[data-theme=dark] #vl-workspace .desk-lead .desk-actions button:not(.call-cta){background:var(--vlui-field)!important}
+body.v68-ui:has(.modal-backdrop) #demo-notice{display:none!important}
+@media(max-width:760px){
+.modal .modal-header{min-height:0!important;margin:0!important}
+.modal .modal-body:has(.call-result){justify-content:flex-start!important}
+.modal .modal-body:has(.call-result)>*{margin:0!important;min-height:0!important}
+.modal .service-row>*{padding:4px 0!important}
+.modal .lead-requirements{grid-template-columns:90px minmax(0,1fr)!important;font-size:13px!important}
+}
+}
+}
+@media screen {
+@layer crmFinish {
+body[data-theme=dark] #vl-workspace .vl-home .vl-wordmark-image img{filter:brightness(0) invert(1)!important}
+body[data-theme=dark] #vl-workspace .vl-sections button.active svg{color:var(--vlui-accent)!important}
+body[data-theme=dark] #vl-workspace :is(.v22-whatsapp,.pkgSections li b,.bill-status,.desk-heading b){background:#203f38!important;color:#9de8cf!important}
+body[data-theme=dark] #vl-workspace :is(.pkgSections li b.except,.bill-status.unpaid){background:#482e37!important;color:#ffbecb!important}
+body[data-theme=dark] #vl-workspace .balance-ring>div{background:var(--vlui-paper)!important}
+body.v68-ui .call-result>button{background:var(--vlui-selection)!important;color:var(--vlui-accent)!important;border:1px solid var(--vlui-line)!important;border-radius:10px!important;min-height:40px!important}
+body.v68-ui .call-result .decision:not(.call-options){display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+body.v68-ui .call-result .decision button{width:100%!important}
+body.v68-ui .modal .lead-requirements{margin-block:8px!important}
+@media(max-width:760px){
+body.v68-ui .modal .leadToolbar .vl-work-actions{grid-column:2!important;justify-content:flex-end!important}
+body.v68-ui .modal .leadToolbar .v22-whatsapp{height:32px!important;width:32px!important}
+body.v68-ui .modal .leadToolbar :is(.vlAssignment,button.vlPick,select){width:100%!important;min-height:36px!important}
+body.v68-ui .modal .leadToolbar .vlAssignment button.vlPick{border:1px solid var(--vlui-line)!important;border-radius:10px!important}
+body.v68-ui .modal .modal-body .lead-requirements dl{grid-template-columns:max-content minmax(0,1fr)!important}.modal .modal-body .lead-requirements dl div{grid-column:1/-1!important;display:grid!important;grid-template-columns:subgrid!important}
+body.v68-ui .modal .lead-requirements>*{grid-column:auto!important}
+body.v68-ui .modal .service-row{min-height:38px!important;padding:6px!important}
+body.v68-ui .modal .modal-body .vl-lead-tags{display:flex!important;flex-wrap:wrap!important;gap:6px!important}
+body.v68-ui .modal .modal-body .vl-lead-tags button{font-size:12px!important;padding:7px!important}
+}
+}
+}
+@media screen{
+@layer crmFinish{
+body.v68-ui dialog.vlChoose[open]{display:flex!important;flex-direction:column!important;gap:12px!important;width:min(456px,calc(100vw - 24px))!important;max-height:min(710px,92dvh)!important;padding:clamp(14px,4vw,22px)!important;border-radius:20px!important;overflow:hidden!important;text-align:left!important;white-space:normal!important;background:var(--vlui-paper)!important;color:var(--vlui-ink)!important;box-shadow:0 24px 80px #14132633!important}
+dialog.vlChoose>*{margin:0!important;flex:none!important;box-sizing:border-box!important}
+dialog.vlChoose :is(header,footer){gap:8px!important;display:flex!important;justify-content:space-between!important;align-items:center!important}
+dialog.vlChoose header button{border-radius:50%!important;min-width:32px!important;height:32px!important;font-size:18px!important;padding:0!important}
+dialog.vlChoose>input[type=search]{width:100%!important;margin:0!important;font-size:16px!important;height:44px!important}
+dialog.vlChoose .vlOptions{flex:0 1 auto!important;overflow-y:auto!important;min-height:0!important;max-height:48dvh!important;overscroll-behavior:contain;display:flex!important;flex-direction:column!important;gap:6px!important;padding:2px!important;margin:0 -2px!important}
+body.v68-ui dialog.vlChoose label:is(.teamOption,.allMembers){box-sizing:border-box!important;cursor:pointer;display:flex!important;gap:12px!important;align-items:center!important;width:100%!important;height:auto!important;min-height:64px!important;flex:none!important;border:1px solid var(--vlui-line)!important;background:var(--vlui-paper)!important;border-radius:12px!important;padding:10px 12px!important;margin:0!important;white-space:normal!important;line-height:1.4!important;font:500 14px/1.4 system-ui!important;text-align:left!important}
+body.v68-ui dialog.vlChoose label.allMembers{min-height:36px!important;padding:0 4px!important;border:none!important}
+dialog.vlChoose .allMembers small{margin-left:auto!important}
+body.v68-ui dialog.vlChoose label.teamOption:has(:checked){background:var(--vlui-selection)!important;border-color:#a68ae7!important}
+dialog.vlChoose .teamOption>span:nth-child(2){flex:1!important;min-width:0;overflow-wrap:anywhere}
+dialog.vlChoose .teamOption strong{display:block!important;font:600 14px/1.4 system-ui!important}
+dialog.vlChoose input[type=checkbox]{appearance:auto!important;flex:0 0 19px!important;display:block!important;width:19px!important;height:19px!important;min-height:19px!important;margin:0!important;padding:0!important;accent-color:#6741bc!important;cursor:pointer}
+dialog.vlChoose footer button{width:auto!important;height:auto!important;min-height:42px!important;padding:8px 12px!important;border-radius:10px!important;font-size:13px!important}
+body.v68-ui dialog.vlChoose footer button:last-child{background:#5837ab!important;color:white!important}
+dialog.vlChoose label:focus-within{outline:2px solid #967ce5;outline-offset:-2px}
+}}
+
+@layer picker {
+.teamSearch{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:8px!important;grid-column:1/-1!important;min-width:0!important}
+.teamSearch .teamList{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr));gap:6px;overflow:auto;max-height:min(320px,45dvh);overscroll-behavior:contain}
+.teamSearch label{display:flex!important;align-items:center!important;gap:10px!important;cursor:pointer;min-height:40px!important;margin:0!important;padding:6px!important;font-size:14px!important}
+.teamSearch .teamList label{min-height:58px!important;padding:10px!important;border-radius:12px;border:1px solid #9387bc55!important;box-sizing:border-box}
+.teamSearch .teamList label:has(:checked){background:#9570ff22!important;border-color:#a382fa!important}
+.teamSearch .teamList label>span:nth-child(2){flex:1;min-width:0;overflow-wrap:anywhere}
+.teamSearch .teamList small{display:block;line-height:1.4!important}
+.teamSearch input[type=checkbox]{appearance:auto!important;accent-color:#633dbc;width:19px!important;height:19px!important;min-height:0!important;flex:none!important;padding:0!important;margin:0!important}
+.teamSearch input[type=search]{width:100%!important;min-height:42px!important;font-size:16px!important}
+}
+@media screen {
+@layer crmFinish {
+body.v68-ui #vl-workspace dialog.vlChoose header button{width:32px!important;max-width:32px!important;flex:0 0 32px!important;border-radius:50%!important;padding:0!important}
+body.v68-ui #vl-workspace dialog.vlChoose footer button{width:auto!important;flex:none!important}
+body.v68-ui #vl-workspace dialog.vlChoose footer button:last-child{background:#5837ab!important;color:#fff!important}
+body.v68-ui #vl-workspace dialog.vlChoose header strong{font-size:18px!important;line-height:1.25!important}
+}
+}
+
+#vl-workspace .job .jobfoot .vlNumber,#vl-workspace .job .jobUpdate{margin-left:auto!important;border:1px solid var(--vlui-line);border-radius:9px;padding:7px 10px;background:var(--vlui-selection);color:var(--vlui-accent);font-size:13px;white-space:nowrap;cursor:pointer}
+#vl-workspace .job .jobfoot{flex-wrap:wrap;gap:6px}
+#vl-workspace .call-result .bookingPanel{display:grid;grid-column:1/-1;gap:12px;padding:14px;border-radius:14px;border:1px solid var(--vlui-line);background:var(--vlui-selection);min-width:0}
+#vl-workspace .bookingPanel .quick-time{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#vl-workspace .bookingPanel .quick-time>div{display:grid;gap:8px;min-width:0}
+#vl-workspace .bookingPanel .quick-time>div>div{display:grid!important;grid-template-columns:repeat(2,1fr);gap:5px}
+#vl-workspace .bookingPanel .quick-time button{width:100%;min-height:32px;white-space:nowrap}
+#vl-workspace .bookingPanel .quick-time input{width:100%;min-width:0}
+#vl-workspace .bookingPanel .quick-time button[aria-pressed=true]:before{content:'✓ '}
+@media(max-width:640px){#vl-workspace .bookingPanel .quick-time{grid-template-columns:1fr!important}}
+body.v68-ui #vl-workspace .bookingPanel .quick-time button[aria-pressed=true]{background:var(--vlui-paper)!important;box-shadow:inset 0 0 0 1px var(--vlui-accent)!important;color:var(--vlui-accent)!important}
+
+/* Keep the appointment's schedule and assignees together, with actions below. */
+#vl-workspace #appointments .compact-jobs{grid-template-columns:repeat(auto-fill,minmax(min(100%,258px),1fr))!important}
+#vl-workspace #appointments .job>.slotHeader{display:flex!important;align-items:center;flex-wrap:nowrap;gap:5px}
+#vl-workspace #appointments .slotHeader>b{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+#vl-workspace #appointments .slotHeader>.vlAssignment{margin-left:auto;min-width:0;display:flex}
+#vl-workspace #appointments .slotHeader .vlPick{max-width:100%;overflow:hidden;padding:2px!important}
+#vl-workspace #appointments .job>.jobfoot>.vlNumber,
+#vl-workspace #appointments .job>.jobfoot>.jobUpdate{flex:1 1 0;min-width:0!important;width:auto!important;height:34px!important;margin:0!important;font-size:12px!important;padding:5px 6px!important}
+#vl-workspace #appointments .job>.jobfoot>.vlNumber{background:var(--vlui-paper);color:var(--vlui-ink)}
+#vl-workspace #appointments .job>.jobfoot>.vlNumber:hover{background:var(--vlui-selection);color:var(--vlui-accent)}
+
+@media screen {
+@layer crmFinish {
+body.v68-ui #vl-workspace .appointmentHead {display:flex!important;align-items:center!important;gap:9px!important;margin:0 0 20px!important}
+body.v68-ui #vl-workspace .appointmentHead>button:first-child {background:transparent!important;font-size:23px!important;letter-spacing:-.8px;font-weight:680!important;color:var(--vlui-ink)!important;padding:0 10px 0 0!important;border:0!important}
+body.v68-ui #vl-workspace .appointmentHead>button:not(:first-child){margin:0!important;padding-inline:14px!important;border:1px solid var(--vlui-line)!important;font-size:13px!important}
+body.v68-ui #vl-workspace .appointmentHead>button.genLink{margin-left:auto!important}
+body.v68-ui #vl-workspace .appointmentHead>button.btn.dark {background:var(--vlui-action)!important;color:white!important;border-color:var(--vlui-action)!important;font-weight:600}
+body.v68-ui #vl-workspace #appointments .boardtop {margin:0!important;gap:12px!important}
+body.v68-ui #vl-workspace #appointments .day-switch {background:var(--vlui-paper)!important;border:1px solid var(--vlui-line)!important;border-radius:14px!important;padding:4px!important}
+body.v68-ui #vl-workspace #appointments .day-switch .slot-day {font-size:13px!important;border-radius:10px!important}
+body.v68-ui #vl-workspace #appointments .day-switch button.slot-day[aria-pressed=true] {color:var(--vlui-accent)!important;background:var(--vlui-selection)!important}
+body.v68-ui #vl-workspace #appointments .boardtop>:is(select,input){background:var(--vlui-paper)!important;height:46px!important}
+body.v68-ui #vl-workspace #appointments .appointmentFilters {display:flex!important;flex-wrap:wrap;gap:14px!important;margin:16px 0!important}
+body.v68-ui #vl-workspace #appointments .appointmentFilters>.desk-tabs{background:transparent!important;padding:0!important;gap:3px!important}
+body.v68-ui #vl-workspace #appointments .appointmentFilters>.desk-tabs>button {font-size:13px!important;min-height:34px!important;padding:6px 13px!important;font-weight:500!important}
+body.v68-ui #vl-workspace #appointments .appointmentFilters>small{font-size:12px!important;color:var(--vlui-quiet)!important}
+body.v68-ui #vl-workspace #appointments .appointmentSearch {display:flex;align-items:center;position:relative;margin-left:auto;width:251px;max-width:100%;color:var(--vlui-quiet)}
+body.v68-ui #vl-workspace #appointments .appointmentSearch svg {position:absolute;left:13px;pointer-events:none}
+body.v68-ui #vl-workspace #appointments .appointmentSearch input{padding-left:37px!important;width:100%!important;background:var(--vlui-paper)!important;height:39px!important;font-size:13px!important}
+body.v68-ui #vl-workspace #appointments .compact-jobs{gap:14px!important;align-items:stretch!important}
+body.v68-ui #vl-workspace #appointments .job{padding:15px 16px!important;border:1px solid var(--vlui-line)!important;gap:5px!important;border-radius:16px!important;background:var(--vlui-paper)!important;box-shadow:0 2px 4px #28174305;transition:border-color .16s}
+body.v68-ui #vl-workspace #appointments .job:hover{border-color:color-mix(in srgb,var(--vlui-accent) 38%,var(--vlui-line))!important}
+body.v68-ui #vl-workspace #appointments .slotHeader>b {display:inline-flex;align-items:center;gap:6px;color:var(--vlui-accent)!important;font-size:13px!important;font-weight:600!important}
+body.v68-ui #vl-workspace #appointments .slotHeader>.vlAssignment .vlFace{width:26px!important;height:26px!important}
+body.v68-ui #vl-workspace #appointments .slotHeader .vlPick{font-size:12px!important;color:var(--vlui-quiet)!important}
+body.v68-ui #vl-workspace #appointments .job h3>button{display:block!important;font-size:17px!important;font-weight:640!important;letter-spacing:-.32px!important;line-height:1.3!important;text-align:left!important;margin:6px 0 0!important;overflow-wrap:anywhere;color:var(--vlui-ink)!important}
+body.v68-ui #vl-workspace #appointments .job>.slotService{font-size:13px!important;color:var(--vlui-quiet)!important;line-height:1.45!important}
+body.v68-ui #vl-workspace #appointments .job>.slotMeta {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;min-height:23px;font-size:12px;color:var(--vlui-quiet);margin:2px 0 6px}
+body.v68-ui #vl-workspace #appointments .slotMeta>span {display:inline-flex;gap:6px;align-items:center}
+body.v68-ui #vl-workspace #appointments .slotMeta svg{width:14px;height:14px}
+body.v68-ui #vl-workspace #appointments .slotState{display:inline-flex;align-items:center;gap:5px;font-weight:520;font-size:11px!important;line-height:1.5!important;padding:2px 8px;border-radius:16px;background:var(--vlui-selection);color:var(--vlui-accent)!important}
+#appointments .slotState:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}
+body.v68-ui #vl-workspace #appointments .job[data-stage=Confirmed] .slotState{background:#e5f7ef!important;color:#147357!important}
+body.v68-ui[data-theme=dark] #vl-workspace #appointments .job[data-stage=Confirmed] .slotState{background:#163e35!important;color:#85e7bf!important}
+body.v68-ui #vl-workspace #appointments .job[data-stage=Cancelled] .slotState{background:#feeaee!important;color:#9f2c4d!important}
+body.v68-ui #vl-workspace #appointments .job>.jobfoot{padding-top:12px!important;gap:8px!important;border-color:var(--vlui-line)!important}
+body.v68-ui #vl-workspace #appointments .jobfoot>button{height:35px!important;border:1px solid var(--vlui-line)!important;letter-spacing:0;font-size:12.5px!important;font-weight:550!important;border-radius:9px!important}
+body.v68-ui #vl-workspace #appointments .jobfoot>button.jobUpdate{background:var(--vlui-selection)!important;border-color:var(--vlui-selection)!important;color:var(--vlui-accent)!important}
+body.v68-ui #vl-workspace #appointments .jobfoot>button:hover{border-color:var(--vlui-accent)!important}
+body.v68-ui #vl-workspace #appointments .noSlots{grid-column:1/-1;display:grid;justify-items:center;gap:14px;padding:48px;background:var(--vlui-paper);border:1px solid var(--vlui-line);border-radius:14px}
+body.v68-ui #vl-workspace #appointments .noSlots button{background:var(--vlui-selection);color:var(--vlui-accent);border:none;border-radius:8px;padding:9px 14px}
+body.v68-ui #vl-workspace #sales .desk-lead .lead-title h3>button{font-size:16.5px!important;font-weight:620!important;letter-spacing:-.2px}
+body.v68-ui #vl-workspace #sales .desk-lead .lead-title p{font-size:13px!important;line-height:1.45!important}
+body.v68-ui #vl-workspace #sales .desk-lead .desk-actions button{font-size:12.5px!important;min-height:35px!important;border-radius:9px!important;font-weight:550!important}
+body.v68-ui #vl-workspace #sales .desk-lead:hover{border-color:color-mix(in srgb,var(--vlui-accent) 38%,var(--vlui-line))!important}
+@media (max-width:1000px){
+ body.v68-ui #vl-workspace .appointmentHead{flex-wrap:wrap!important;overflow:visible!important}
+ body.v68-ui #vl-workspace #appointments .appointmentSearch{width:100%}
+}
+@media(max-width:680px){
+ body.v68-ui #vl-workspace .appointmentHead{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px!important}
+ body.v68-ui #vl-workspace .appointmentHead>button:first-child{grid-column:1/3;grid-row:1;text-align:left!important;font-size:20px!important;justify-self:start}
+ body.v68-ui #vl-workspace .appointmentHead>button:last-child{grid-column:3;grid-row:1}
+ body.v68-ui #vl-workspace .appointmentHead>button:not(:first-child){padding:4px!important;min-width:0!important;width:100%!important;font-size:11px!important;white-space:normal!important;line-height:1.2}
+ body.v68-ui #vl-workspace #appointments .appointmentFilters{gap:9px!important;margin:12px 0!important}
+ body.v68-ui #vl-workspace #appointments .appointmentFilters>.desk-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;max-width:100%!important}
+ body.v68-ui #vl-workspace #appointments .appointmentFilters>.desk-tabs>button{flex:none;min-height:34px!important;font-size:12px!important;padding:5px 9px!important}
+ body.v68-ui #vl-workspace #appointments .appointmentFilters>small{display:none!important}
+ body.v68-ui #vl-workspace #appointments .compact-jobs{gap:10px!important}
+ body.v68-ui #vl-workspace #appointments .jobfoot>button{min-height:40px!important}
+}
+}
+}
+@media(max-width:680px){
+ @layer crmFinish{
+ body.v68-ui #vl-workspace #appointments .day-switch button.slot-day{flex-direction:column;min-height:42px!important;padding:4px 1px!important;font-size:11px!important}
+ body.v68-ui #vl-workspace #appointments .day-switch button.slot-day :is(span,small){display:block!important;white-space:nowrap!important;font-size:11px!important}
+ body.v68-ui #vl-workspace #appointments .day-switch button.slot-day small{font-size:10px!important}
+ body.v68-ui #vl-workspace #appointments .day-switch{grid-template-columns:1fr 22px repeat(3,1.45fr) 22px!important;gap:1px!important}
+ body.v68-ui #vl-workspace #appointments .day-switch button.vl-arrow{min-width:0!important;width:22px!important;min-height:36px!important}
+ }
+}
+
+/* Shared assignment dialog and delivery workspace */
+@layer crmFinish{
+body.v68-ui dialog.vlChoose[open]{width:min(1100px,calc(100vw - 42px))!important;max-width:none!important;max-height:calc(100dvh - 44px)!important;padding:22px!important;gap:12px!important;position:fixed!important;inset:0!important;margin:auto!important}
+body.v68-ui dialog.vlChoose[open] header strong{font:650 21px/1.25 system-ui!important;letter-spacing:-.6px}
+body.v68-ui dialog.vlChoose[open]>small{font-size:13px!important;margin-top:-9px!important;color:var(--vlui-quiet)!important}
+body.v68-ui dialog.vlChoose .vlOptions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:max-content!important;gap:9px!important;max-height:50dvh!important;overscroll-behavior:contain}
+body.v68-ui dialog.vlChoose[open] label.teamOption{gap:8px!important;min-height:66px!important;padding:10px!important;border-radius:13px!important}
+body.v68-ui dialog.vlChoose[open] label.teamOption:hover{border-color:#a68ae7!important}
+body.v68-ui dialog.vlChoose label.teamOption .vlFace{margin:0!important;width:36px!important;height:36px!important;flex:0 0 36px!important;font-size:12px!important;display:inline-grid!important;place-items:center}
+body.v68-ui dialog.vlChoose label.teamOption strong{font-size:13px!important}
+body.v68-ui dialog.vlChoose label.teamOption small{font:400 12px/1.35 system-ui!important;color:var(--vlui-quiet)!important}
+body.v68-ui dialog.vlChoose .vlOptions>p{grid-column:1/-1;padding:20px;text-align:center}
+body.v68-ui dialog.vlChoose[open] footer{border-top:1px solid var(--vlui-line)!important;padding-top:14px!important}
+body.v68-ui dialog.vlChoose[open] .teamRoles{display:flex!important;overflow-x:auto;align-items:center;gap:5px;white-space:nowrap;scrollbar-width:thin}
+body.v68-ui dialog.vlChoose .teamRoles button,#vl-workspace .slotChoices button{border:1px solid var(--vlui-line)!important;border-radius:9px!important;font-size:13px!important;min-height:35px!important;flex:none!important;padding:6px 12px!important;width:auto!important;background:var(--vlui-paper)!important;color:var(--vlui-quiet)!important}
+body.v68-ui dialog.vlChoose .teamRoles button[aria-pressed=true],body.v68-ui #vl-workspace .slotChoices button[aria-pressed=true],body.v68-ui #vl-workspace .modal .call-options button[aria-pressed=true]{color:var(--vlui-accent)!important;background:var(--vlui-selection)!important;border:1px solid #a18cde!important;font-weight:600!important}
+#vl-workspace .slotChoices button[aria-pressed=true]:before{content:'✓ '}
+body.v68-ui #vl-workspace .meeting-form .resultPanel{display:grid;gap:10px;grid-column:1/-1}
+.statusHeading,.linkTask,.paneTitle,.callTitle,.ownerProfile,.memberSales>div{display:flex!important;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.statusHeading,.paneTitle,.memberSales>div{justify-content:space-between}
+#vl-workspace .slotChoices{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+body.v68-ui #vl-workspace #appointments .job[data-stage=Follow-up] .slotState{background:var(--vlui-selection)!important;color:var(--vlui-accent)!important;display:inline-flex!important}
+body.v68-ui #vl-workspace .modal-backdrop:has(.callPane){padding:14px!important}
+body.v68-ui #vl-workspace .modal:has(.callPane){width:calc(100vw - 28px)!important;max-width:100%!important;max-height:calc(100dvh - 28px)!important;height:calc(100dvh - 28px)!important;border-radius:20px!important;margin:auto!important;overflow:hidden!important;background:var(--vlui-paper)!important}
+body.v68-ui #vl-workspace .modal:has(.callPane) .modal-header{padding:14px 20px!important;min-height:auto!important;border-bottom:1px solid var(--vlui-line)!important}
+body.v68-ui #vl-workspace .modal:has(.callPane) .modal-header>div{flex:auto!important}
+body.v68-ui #vl-workspace .callTitle strong{display:block;font-size:19px;letter-spacing:-.6px;line-height:1.35}
+.callTitle>div>small{display:block;font-size:12px!important;font-weight:600;color:var(--vlui-accent)!important}
+.callTitle>span{font-size:14px;color:var(--vlui-quiet);font-weight:400}
+.callTitle>.linkTask{margin-left:auto}
+body.v68-ui #vl-workspace .modal .modal-body:has(.callPane){display:grid!important;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.9fr)!important;align-items:start!important;align-content:start!important;grid-template-rows:auto!important;gap:14px!important;padding:18px!important;flex:1 1 auto!important;max-height:none!important;background:var(--vlui-page)!important}
+body.v68-ui #vl-workspace .modal .modal-body>.callPane{grid-area:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;align-content:start!important;align-self:start!important;padding:16px!important;gap:14px!important;border-radius:16px!important;background:var(--vlui-paper)!important;border:1px solid var(--vlui-line)!important;margin:0!important;min-width:0!important;height:auto!important;max-height:none!important;overflow:visible!important}
+body.v68-ui #vl-workspace .callPane .paneTitle>strong,.verifyPane .vlRrow>strong{font-size:15px!important;letter-spacing:-.25px;color:var(--vlui-ink)!important}
+body.v68-ui #vl-workspace .callPane :is(.service-picker,.lead-requirements,.vlReview,.vl-lead-tags){height:auto!important;max-height:none!important;min-height:0!important;overflow:visible!important;margin:0!important;grid-area:auto!important}
+body.v68-ui #vl-workspace .callPane .service-picker{border:none!important}
+body.v68-ui #vl-workspace .callPane .service-row{grid-template-columns:1.28fr 1fr 1fr 1fr!important;padding:5px 3px!important;gap:3px!important;min-height:42px!important}
+body.v68-ui #vl-workspace .callPane .service-row>*{font-size:12px!important;line-height:1.4!important;overflow-wrap:anywhere}
+body.v68-ui #vl-workspace .callPane .service-row label{display:grid!important;place-items:center!important;min-height:37px!important;cursor:pointer;padding:0!important;border-radius:9px}
+body.v68-ui #vl-workspace .callPane .service-row label:has(:checked){background:var(--vlui-selection)!important}
+body.v68-ui #vl-workspace .callPane .service-row input[type=checkbox]{appearance:auto!important;width:21px!important;height:21px!important;margin:0!important;accent-color:#6944c4!important;cursor:pointer}
+body.v68-ui #vl-workspace .callPane .vlReview{border:0!important;padding:0!important;background:none!important;gap:14px!important}
+body.v68-ui #vl-workspace .callPane .vlReview .vlRfields{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+body.v68-ui #vl-workspace .callPane .vlReview .vlRrow{display:flex!important;gap:8px!important;flex-wrap:wrap!important;align-items:center;line-height:1.55!important}
+body.v68-ui #vl-workspace .callPane .vlReview .vlRrow button.desktopWork{display:inline-flex!important;width:auto!important;align-items:center!important;justify-content:center}
+body.v68-ui #vl-workspace .callPane .vlReview :is(select,input,button:not(.vlPrimary)){background:var(--vlui-field)!important;color:var(--vlui-ink)!important;border-color:var(--vlui-line)!important}
+body.v68-ui #vl-workspace .callPane .vlReview .vlPrimary{color:white!important;background:var(--vlui-action)!important}
+body.v68-ui #vl-workspace .callPane .call-options button{font-size:12px!important;padding:8px 4px!important;line-height:1.35!important;min-height:44px!important}
+body.v68-ui #vl-workspace .callPane .decision button[type=submit]{background:var(--vlui-action)!important;color:#fff!important}
+body.v68-ui #vl-workspace .callPane textarea{min-height:86px!important}
+body.v68-ui #vl-workspace .callPane .bookingPanel .quick-time{grid-template-columns:1fr!important}
+body.v68-ui #vl-workspace .callPane .vl-tools{display:flex!important;flex-wrap:wrap!important}
+body.v68-ui #vl-workspace :is(.memberSales,.ownerProfile,.taskMoney){border:1px solid var(--vlui-line)!important;background:var(--vlui-paper)!important;border-radius:14px!important;padding:14px!important;margin:0 0 14px!important;color:var(--vlui-ink)!important}
+.ownerProfile>form{display:flex;gap:6px;flex-wrap:wrap}
+.ownerProfile>b,.ownerProfile small{display:block;font-size:12px}
+.ownerProfile>button,.ownerProfile>form{margin-left:auto}
+body.v68-ui #vl-workspace .taskMoney{display:grid!important;gap:8px!important;font-size:12px!important;line-height:1.45!important;background:var(--vlui-field)!important;margin:8px 0!important;padding:12px!important;overflow-wrap:anywhere}
+.taskMoney>div{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:5px}
+.taskMoney small{color:var(--vlui-accent)!important;font-size:11px!important}
+.taskMoney .amountGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--vlui-line);padding-top:9px}
+.taskMoney .amountGrid b{display:block;color:var(--vlui-ink);font-size:13px!important;font-variant-numeric:tabular-nums}
+.taskMoney span{color:var(--vlui-quiet)!important}
+#vl-workspace #tasks .team-strip{overflow:auto!important;flex-wrap:nowrap!important;scrollbar-width:thin}
+#vl-workspace #tasks .team-strip>button{flex:none!important}
+#vl-workspace #tasks .desk-toolbar{display:flex!important;flex-wrap:wrap!important;gap:8px!important}
+#vl-workspace :is(#clients,#tasks) .desk-card{height:auto!important;max-height:none!important}
+#vl-workspace #tasks .task-owner{flex-wrap:wrap!important}
+@media(max-width:1200px){
+body.v68-ui #vl-workspace .modal .modal-body:has(.callPane){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.v68-ui #vl-workspace .modal .modal-body>.verifyPane{grid-column:1/-1!important}
+body.v68-ui dialog.vlChoose .vlOptions{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:880px){
+body.v68-ui dialog.vlChoose .vlOptions{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.v68-ui #vl-workspace .modal .modal-body:has(.callPane){grid-template-columns:minmax(0,1fr)!important;padding:10px!important}
+body.v68-ui #vl-workspace .modal .modal-body>.callPane{padding:12px!important}
+body.v68-ui #vl-workspace .modal-backdrop:has(.callPane){padding:5px!important}
+body.v68-ui #vl-workspace .modal:has(.callPane){height:calc(100dvh - 10px)!important;max-height:calc(100dvh - 10px)!important;width:calc(100vw - 10px)!important}
+body.v68-ui #vl-workspace .modal .callTitle>span{display:none}
+body.v68-ui #vl-workspace .callPane .service-row>*{font-size:11px!important}
+body.v68-ui #vl-workspace .callPane .vlReview .vlRrow button.desktopWork{display:none!important}
+}
+@media(max-width:540px){
+body.v68-ui dialog.vlChoose[open]{width:calc(100vw - 18px)!important;max-height:calc(100dvh - 20px)!important;gap:8px!important;padding:14px!important}
+body.v68-ui dialog.vlChoose[open] label.teamOption{position:relative;display:grid!important;grid-template-columns:1fr!important;justify-items:center!important;gap:4px!important;padding:8px!important;text-align:center!important}
+body.v68-ui dialog.vlChoose label.teamOption input{position:absolute!important;top:9px;right:9px}
+body.v68-ui dialog.vlChoose .teamRoles button{padding:6px 9px!important;font-size:12px!important}
+#vl-workspace .slotChoices button{font-size:11px!important;padding:6px 3px!important}
+#vl-workspace .callTitle .linkTask .vlAssignment{display:none}
+}
+}
+@layer crmFinish{
+body #vl-work:has(.salesWork){background:var(--vlui-page)!important;color:var(--vlui-ink)!important;padding:0!important}
+#vl-work .salesWork.wk-wrap{width:100%!important;max-width:1700px!important;margin:0 auto!important;display:grid!important;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr)!important;column-gap:22px!important;row-gap:16px!important;padding:0 28px 36px!important;box-sizing:border-box!important}
+#vl-work .salesWork .workBar{grid-column:1/-1!important;display:flex!important;align-items:center!important;gap:12px!important;background:var(--vlui-page)!important;min-height:72px!important;margin:0!important;padding:12px 0!important;border-bottom:1px solid var(--vlui-line)!important;position:sticky!important;top:0!important;z-index:10}
+#vl-work .salesWork .workBar header{margin:0 10px 0 0!important;padding:0 20px 0 0!important;border-right:1px solid var(--vlui-line);width:auto!important;height:32px!important;display:flex;align-items:center}
+#vl-work .salesWork .workBar .workCrumb{font-size:13px;color:var(--vlui-quiet)}
+#vl-work .salesWork .workBar h3{margin:0 auto 0 0!important;font-size:19px!important;color:var(--vlui-ink)!important}
+#vl-work .salesWork .workBar button{min-height:40px!important;border-radius:11px!important;padding:8px 16px!important;font-size:13px!important}
+#vl-work .salesWork #wk-error:empty{display:none!important}
+#vl-work .salesWork :is(.workLeft,.workRight){display:flex!important;flex-direction:column!important;gap:12px!important;min-width:0!important}
+#vl-work .salesWork :is(.workFold,.profile,.timeline,.vl-project-links,.simulatePayment,.deliveryBanner){background:var(--vlui-paper)!important;color:var(--vlui-ink)!important;border:1px solid var(--vlui-line)!important;box-shadow:0 2px 5px #19102a03!important;border-radius:15px!important}
+#vl-work .salesWork .workFold>summary{padding:13px 17px!important;justify-content:flex-start!important;align-items:center!important;font-size:14px!important;gap:11px!important;color:var(--vlui-ink)!important}
+#vl-work .salesWork .workFold>summary>svg{width:20px!important;height:20px!important;flex:0 0 20px;color:var(--vlui-accent)}
+#vl-work .salesWork .workFold>summary:after{margin-left:auto!important}
+#vl-work .salesWork .workFold[open]>summary{background:var(--vlui-selection)!important;color:var(--vlui-accent)!important}
+#vl-work .salesWork .workFold .editGroup{background:var(--vlui-paper)!important;gap:13px!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#vl-work .salesWork .workLeft :is(input:not([type=checkbox]),textarea,select){background:var(--vlui-field)!important;border:1px solid var(--vlui-line)!important;color:var(--vlui-ink)!important;font-size:14px!important;min-height:40px!important;padding:9px 11px!important;border-radius:10px!important}
+#vl-work .salesWork .workLeft label{font-weight:500!important;font-size:13px!important;color:var(--vlui-quiet)!important}
+#vl-work .salesWork .workLeft :is(.teamEdit,label:has(#discussion)){grid-column:1/-1!important}
+#vl-work .salesWork .deliveryGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:6px;max-height:330px;overflow:auto;margin-top:10px}
+#vl-work .salesWork .deliveryGrid .memberRow{padding:8px!important;margin:0!important;border:1px solid var(--vlui-line);border-radius:10px;cursor:pointer}
+#vl-work .salesWork .deliveryGrid .memberRow[hidden]{display:none!important}
+#vl-work .salesWork .deliveryGrid .memberRow:has(:checked){background:var(--vlui-selection)!important}
+#vl-work .salesWork .workRight .timeline{padding:17px 18px!important}
+#vl-work .salesWork .profile{padding:16px 20px!important;gap:7px!important}
+#vl-work .salesWork h1{font-size:22px!important}
+#vl-work .salesWork :is(.nextGuide h2,.timeline h3){font-size:17px!important;color:var(--vlui-ink)!important}
+#vl-work .salesWork :is(.simulatePayment,.deliveryBanner){display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding:16px}
+#vl-work .salesWork :is(.simulatePayment,.deliveryBanner) small{color:var(--vlui-quiet);font-size:12px}
+#vl-work .salesWork :is(.simulatePayment,.deliveryBanner) button{background:var(--vlui-selection)!important;color:var(--vlui-accent)!important;border-radius:10px!important;padding:10px!important}
+#vl-work .salesWork .workRight .vl-project-links{background:var(--vlui-selection)!important}
+@media(max-width:1050px){#vl-work .salesWork.wk-wrap{grid-template-columns:minmax(0,1fr)!important}#vl-work .salesWork .workBar .workCrumb{display:none}}
+}
+
+@media screen {
+@layer crmFinish {
+/* Keep call actions distinct from Copy, Pin and scheduling controls. */
+body.v68-ui #vl-workspace #sales .desk-lead .desk-actions button.call-cta,
+body.v68-ui #vl-workspace #appointments .jobfoot>button.jobUpdate.call-cta,
+body.v68-ui :is(.modal,dialog,#vl-workspace) button.call-cta,
+body.v68-ui button.call-cta{
+  background:#484b53!important;border-color:#484b53!important;color:#fff!important;
+  font-weight:550!important;transition:background-color .16s ease,border-color .16s ease;
+}
+body.v68-ui #vl-workspace #sales .desk-lead .desk-actions button.call-cta:not(:disabled):hover,
+body.v68-ui :is(.modal,dialog,#vl-workspace) button.call-cta:not(:disabled):hover,
+body.v68-ui #vl-workspace #appointments .jobfoot>button.jobUpdate.call-cta:not(:disabled):hover{
+  background:#3c3f47!important;border-color:#3c3f47!important;color:white!important;
+}
+body.v68-ui button.call-cta:focus-visible{outline:3px solid #a897e9;outline-offset:2px}
+@media(min-width:1200px){
+  #vl-work .salesWork .timeline .track>button{flex:0 0 25%!important;min-width:0!important}
+}
+}}
+
+/* Compact billing board and list */
+@media screen {
+@layer crmFinish {
+#vl-workspace #billing.vlBills{min-width:0!important;container:billspace / inline-size}
+#vl-workspace #billing.vlBills .vlos-pagebar{display:flex;align-items:center!important;justify-content:space-between;gap:14px}
+#vl-workspace #billing.vlBills .vlos-page-title{font-size:20px!important;font-weight:670!important;letter-spacing:-.45px!important;margin:4px 0 0!important;line-height:1.25!important}
+#vl-workspace #billing.vlBills .vlos-eyebrow{font-size:11px!important;letter-spacing:.7px!important;color:var(--vlui-quiet)!important}
+#vl-workspace #billing.vlBills :where(.actions,.vlBillTools,.vlModes,.vlDocMore,.vlBillFilters,.vlReveal,.vlNewDoc>button,.desk-amount,.vlAmount,.vlDocMenu button,.vlDocMore button){display:flex!important;align-items:center!important;gap:7px!important}
+#vl-workspace #billing.vlBills button{font-family:inherit;cursor:pointer;white-space:nowrap;overflow-wrap:normal!important;word-break:normal!important;line-height:1.35!important}
+#vl-workspace #billing.vlBills button svg{flex:none;vertical-align:middle}
+#vl-workspace #billing.vlBills .vlNewDoc{position:relative}
+#vl-workspace #billing.vlBills .actions button.btn{padding:9px 14px!important;min-height:37px!important;font-size:12px!important;border-radius:10px!important;justify-content:center}
+#vl-workspace #billing.vlBills .vlNewDoc .vlDocMenu{position:absolute;right:0;top:calc(100% + 6px);display:grid;gap:3px;width:194px;z-index:30;padding:6px;background:var(--vlui-paper)!important;border:1px solid var(--vlui-line);border-radius:14px;box-shadow:0 12px 35px #1d123222}
+#vl-workspace #billing.vlBills .vlDocMenu button{color:var(--vlui-ink)!important;justify-content:flex-start!important;background:transparent!important;border:0!important;border-radius:9px;padding:12px!important;font-size:13px!important}
+#vl-workspace #billing.vlBills .vlDocMenu button:hover{background:var(--vlui-selection)!important;color:var(--vlui-accent)!important}
+#vl-workspace #billing.vlBills .vlBillFilters{flex-flow:row wrap!important;justify-content:space-between!important;margin:20px 0 17px!important}
+#vl-workspace #billing.vlBills .vlBillFilters .desk-tabs{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:2px!important;min-width:0;height:auto!important}
+#vl-workspace #billing.vlBills .desk-tabs button{padding:7px 10px!important;min-height:32px!important;font-size:12px!important;font-weight:560!important;border-radius:10px!important}
+#vl-workspace #billing.vlBills .desk-tabs button[aria-pressed=true]{color:var(--vlui-ink)!important;background:var(--vlui-paper)!important}
+#vl-workspace #billing.vlBills .vlBillTools{margin-left:auto;min-width:0;flex:1 1 470px;justify-content:flex-end}
+#vl-workspace #billing.vlBills .vlBillTools :is(input,select){height:39px!important;margin:0!important;min-width:0!important;font-size:12px!important;max-width:100%!important;padding:0 10px!important}
+#vl-workspace #billing.vlBills .vlBillTools input{flex:1 1 190px!important;max-width:300px!important}
+#vl-workspace #billing.vlBills .vlBillTools select{width:120px!important;text-overflow:ellipsis;padding-right:5px!important}
+#vl-workspace #billing.vlBills .vlModes{flex:none;background:var(--lane)!important;border-radius:11px;padding:3px;gap:2px!important}
+#vl-workspace #billing.vlBills .vlModes button{border:0!important;padding:0!important;border-radius:9px!important;display:grid!important;place-items:center!important;min-width:33px!important;width:33px!important;min-height:33px!important;height:33px!important;background:transparent!important;color:var(--vlui-quiet)!important}
+#vl-workspace #billing.vlBills .vlModes button[aria-pressed=true]{background:var(--vlui-paper)!important;box-shadow:0 1px 4px #23153516;color:var(--vlui-accent)!important}
+#vl-workspace #billing.vlBills .desk-board{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+#vl-workspace #billing.vlBills .desk-lane{padding:10px!important;border-radius:17px!important}
+#vl-workspace #billing.vlBills .desk-heading{padding:3px 4px 12px!important}
+#vl-workspace #billing.vlBills .desk-heading b{min-width:30px!important;height:30px!important;font-size:13px!important;border-radius:10px!important}
+#vl-workspace #billing.vlBills .desk-heading h2{font-weight:620!important;color:var(--tone)!important}
+#vl-workspace #billing.vlBills .desk-cards{grid-template-columns:repeat(auto-fill,minmax(min(100%,244px),1fr))!important;gap:10px!important;align-items:start}
+#vl-workspace #billing.vlBills .vlDoc{padding:14px 15px!important;border-radius:14px!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto;gap:9px 4px!important;align-items:center;background:var(--vlui-paper)!important;overflow:hidden}
+#vl-workspace #billing.vlBills .vlDoc :is(.desk-top,.desk-actions,.vlBreakdown){grid-column:1/-1}
+#vl-workspace #billing.vlBills .vlDoc .desk-top{display:flex;align-items:center;justify-content:space-between!important;margin:0!important}
+#vl-workspace #billing.vlBills .vlDoc .desk-amount{font-size:12px!important;line-height:1.4;gap:5px!important;color:var(--tone)!important}
+#vl-workspace #billing.vlBills .vlDoc .desk-tag{font-size:11.5px!important;white-space:nowrap;line-height:16px;letter-spacing:0!important;font-weight:570!important}
+#vl-workspace #billing.vlBills .vlDoc:is([data-status=unpaid],[data-status=partial]) .desk-tag{color:#885428!important;background:#fbf1e2!important}
+#vl-workspace #billing.vlBills .vlDoc:is([data-status=paid],[data-status=accepted],[data-status=converted]) .desk-tag{color:#226657!important;background:#e4f5ed!important}
+#vl-workspace #billing.vlBills .vlDoc:is([data-status=draft],[data-status=cancelled]) .desk-tag{color:var(--vlui-quiet)!important;background:var(--vlui-field)!important}
+body[data-theme=dark] #vl-workspace #billing.vlBills .vlDoc:is([data-status=unpaid],[data-status=partial]) .desk-tag{color:#ffcf96!important;background:#493727!important}
+body[data-theme=dark] #vl-workspace #billing.vlBills .vlDoc:is([data-status=paid],[data-status=accepted],[data-status=converted]) .desk-tag{color:#96e4ce!important;background:#193c37!important}
+#vl-workspace #billing.vlBills .vlWho{display:contents!important}
+#vl-workspace #billing.vlBills .vlWho h3{margin:1px 0 -5px!important;grid-column:1/-1;min-width:0;font-size:15px!important;letter-spacing:-.25px!important}
+#vl-workspace #billing.vlBills .vlWho button,#vl-workspace #billing.vlBills .vlAmount,#vl-workspace #billing.vlBills .vlDocMore button{padding:0!important;background:transparent!important;border:0!important;min-height:0!important;height:auto!important;color:var(--vlui-ink)!important;text-align:left;font:inherit!important}
+#vl-workspace #billing.vlBills .vlWho button{display:block;overflow:hidden;text-overflow:ellipsis;max-width:100%;width:auto!important}
+#vl-workspace #billing.vlBills .vlWho time{font-size:12px;color:var(--vlui-quiet)!important}
+#vl-workspace #billing.vlBills .vlDoc :is(.vlAmount,.vlDocMore button){font-size:12px!important;color:var(--vlui-accent)!important;line-height:22px!important}
+#vl-workspace #billing.vlBills .vlDoc .desk-actions{display:grid!important;grid-template-columns:minmax(62px,1fr) minmax(120px,1.6fr);gap:7px!important;margin:0!important;padding-top:3px!important}
+#vl-workspace #billing.vlBills .vlDoc .desk-actions button{font-size:12.5px!important;min-height:34px!important;padding:5px!important;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:9px!important}
+#vl-workspace #billing.vlBills :is(.vlAmount,.vlReveal)[aria-expanded=true] svg{transform:rotate(180deg)}
+#vl-workspace #billing.vlBills .vlBreakdown{border-top:1px solid var(--vlui-line);padding-top:8px;min-width:0}
+#vl-workspace #billing.vlBills .vlBreakdown small{color:var(--vlui-quiet);font-size:11px;overflow-wrap:anywhere}
+#vl-workspace #billing.vlBills .vlDocMore{justify-content:space-between;flex-wrap:wrap}
+#vl-workspace #billing.vlBills button:focus-visible{outline:2px solid var(--vlui-accent);outline-offset:1px}
+#vl-workspace #billing.vlBills .vlDoc button:hover{text-decoration:underline;text-underline-offset:3px}
+#vl-workspace #billing.vlBills .vlBillSummary{margin-top:16px;background:var(--vlui-paper)!important;border:1px solid var(--vlui-line)!important;border-radius:15px;overflow:hidden}
+#vl-workspace #billing.vlBills .vlReveal{width:100%;justify-content:space-between;min-height:52px!important;padding:12px 17px!important;background:var(--vlui-paper)!important;color:var(--vlui-ink)!important;border:0!important;text-align:left;font-size:14px!important}
+#vl-workspace #billing.vlBills .vlReveal span{margin-left:auto;font-size:12px;color:var(--vlui-quiet)!important}
+#vl-workspace #billing.vlBills .vlSummaryBody{padding:0 17px 14px}
+#vl-workspace #billing.vlBills .vlSummaryBody p{font-size:12px!important;margin:0 0 15px!important;color:var(--vlui-quiet)!important}
+#vl-workspace #billing.vlBills .vlSummaryBody .vl-collection-kpis{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+#vl-workspace #billing.vlBills .vlSummaryBody .metric{background:var(--vlui-paper)!important;border:1px solid var(--vlui-line)!important;border-radius:12px;padding:16px!important;min-height:0!important;display:grid;gap:14px}
+#vl-workspace #billing.vlBills .vlSummaryBody .metric label{font-size:12px!important;color:var(--vlui-quiet)!important;text-transform:uppercase}
+#vl-workspace #billing.vlBills .vlSummaryBody .metric strong{font-size:18px!important;color:var(--vlui-ink)!important;overflow-wrap:anywhere}
+#vl-workspace #billing.vlBills .vlSummaryBody details{font-size:13px;border-top:1px solid var(--vlui-line)}
+#vl-workspace #billing.vlBills .vlSummaryBody summary{cursor:pointer;padding:12px 0;color:var(--vlui-ink)!important}
+#vl-workspace #billing.vlBills .vlChart{display:grid;align-items:center;grid-template-columns:130px minmax(0,1fr) 40px;gap:12px;padding-bottom:7px}
+#vl-workspace #billing.vlBills .vlChart progress{width:100%;accent-color:var(--vlui-accent)}
+#vl-workspace #billing.vlBills .vlMonthly{overflow:auto}
+#vl-workspace #billing.vlBills .vlMonthly table{white-space:nowrap;font-size:12px;text-align:left;width:100%}
+#vl-workspace #billing.vlBills .vlMonthly :is(th,td){padding:8px}
+#vl-workspace #billing.vlBills .vlFigures,.modal .vlFigures{display:flex;flex-wrap:wrap;gap:10px 14px;padding:12px 0;font-variant-numeric:tabular-nums}
+#vl-workspace #billing.vlBills .vlFigures>div,.modal .vlFigures>div{flex:1 1 auto;display:grid;gap:4px}
+#vl-workspace #billing.vlBills .vlFigures span,.modal .vlFigures span{color:var(--vlui-quiet)!important;font-size:12px!important}
+#vl-workspace #billing.vlBills .vlFigures strong,.modal .vlFigures strong{color:var(--vlui-ink)!important;font-size:13px!important}
+#vl-workspace #billing.vlBills[data-view=list] .desk-cards{grid-template-columns:1fr!important;gap:6px!important}
+@container billspace (min-width:780px){
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc{grid-template-columns:minmax(126px,1fr) minmax(0,1.45fr) 108px 100px 216px;gap:8px 14px!important;padding:10px 13px!important}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .desk-top{display:contents!important}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .desk-amount{grid-column:1;grid-row:1}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .desk-tag{grid-column:4;grid-row:1;justify-self:center}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .vlWho{display:grid!important;gap:3px!important;grid-column:2;grid-row:1;min-width:0}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .vlWho h3{font-size:14px!important;margin:0!important}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .vlAmount{grid-column:3;grid-row:1}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .desk-actions{grid-column:5;grid-row:1;padding:0!important}
+ #vl-workspace #billing.vlBills[data-view=list] .vlBreakdown{display:flex;align-items:center;justify-content:space-between;gap:20px}
+ #vl-workspace #billing.vlBills[data-view=list] .vlBreakdown .vlFigures{gap:32px;padding:4px 0}
+}
+@container billspace (max-width:935px){
+ #vl-workspace #billing.vlBills .vlBillTools{flex-basis:100%;margin-left:0}
+ #vl-workspace #billing.vlBills .vlBillTools input{max-width:100%!important}
+}
+@container billspace (max-width:650px){
+ #vl-workspace #billing.vlBills .vlSummaryBody .vl-collection-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #vl-workspace #billing.vlBills .vlBillFilters{display:grid!important;grid-template-columns:minmax(0,1fr)!important;margin:13px 0!important}
+ #vl-workspace #billing.vlBills .vlBillTools{display:grid!important;grid-template-columns:1fr 1fr auto;gap:7px!important}
+ #vl-workspace #billing.vlBills .vlBillTools input{width:100%!important;grid-column:1/-1;font-size:16px!important}
+ #vl-workspace #billing.vlBills .vlBillTools select{width:100%!important}
+ #vl-workspace #billing.vlBills .vlBillFilters .desk-tabs{overflow:auto;scrollbar-width:thin;max-width:100%!important}
+ #vl-workspace #billing.vlBills .vlBillFilters .desk-tabs button{flex:auto}
+ #vl-workspace #billing.vlBills .vlReveal span{display:none}
+ #vl-workspace #billing.vlBills .vlSummaryBody .metric{padding:10px!important}
+ #vl-workspace #billing.vlBills .vlSummaryBody .metric label{font-size:10px!important}
+ #vl-workspace #billing.vlBills .vlSummaryBody .metric strong{font-size:16px!important}
+ #vl-workspace #billing.vlBills .vlSummaryBody .vlFigures>div{flex-basis:40%}
+ #vl-workspace #billing.vlBills .vlDoc .desk-actions button{min-height:39px!important}
+ #vl-workspace #billing.vlBills .desk-lane{padding:8px!important}
+ #vl-workspace #billing.vlBills .vlDoc{padding:13px!important}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc{gap:5px!important;padding:9px 12px!important}
+ #vl-workspace #billing.vlBills[data-view=list] .vlDoc .vlWho h3{margin:0!important}
+ #vl-workspace #billing.vlBills .vlos-pagebar{flex-wrap:nowrap!important;gap:5px}
+ #vl-workspace #billing.vlBills .vlos-eyebrow{display:none}
+ #vl-workspace #billing.vlBills .actions button.btn{padding:8px 10px!important;font-size:11.5px!important}
+}
+@container billspace (max-width:442px){
+ #vl-workspace #billing.vlBills .vlBillFilters .desk-tabs{display:grid!important;grid-template-columns:1fr 1fr!important;width:100%!important;gap:2px!important}
+ #vl-workspace #billing.vlBills .vlBillFilters .desk-tabs button{width:100%!important;min-height:36px!important;padding-inline:1px!important}
+}
+@container billspace (max-width:310px){
+ #vl-workspace #billing.vlBills .vlos-pagebar{flex-wrap:wrap!important}
+ #vl-workspace #billing.vlBills .vlDoc .desk-actions{grid-template-columns:1fr!important}
+ #vl-workspace #billing.vlBills .vlBillFilters .desk-tabs button{font-size:11px!important}
+}
+body.v68-ui .modal:has(.vlPaymentForm){width:min(480px,calc(100vw - 24px))!important;max-width:none!important;height:auto!important;max-height:92dvh!important;border-radius:20px!important}
+body.v68-ui .modal:has(.vlPaymentForm) :is(.modal-header,.modal-body){padding:18px 21px!important;min-height:0!important}
+body.v68-ui .modal:has(.vlPaymentForm) .modal-header{padding-bottom:0!important}
+body.v68-ui .vlPaymentForm .vlFigures{border:1px solid var(--vlui-line);background:var(--vlui-field)!important;border-radius:12px;padding:14px!important;margin-bottom:18px}
+body.v68-ui .vlPaymentForm .vlFigures strong{font-size:15px!important}
+body.v68-ui .vlPaymentForm :is(.vlPayLabel,.vlPayInput,.vlPayButtons,.vlAfter>div){display:flex!important;align-items:center!important;justify-content:space-between;gap:10px;font-size:13px}
+body.v68-ui .vlPaymentForm .vlPayLabel button{padding:6px!important;font-size:12px;background:transparent!important;color:var(--vlui-accent)!important;border:0!important;cursor:pointer}
+body.v68-ui .vlPaymentForm .vlPayInput{background:var(--vlui-field)!important;border:1px solid var(--vlui-line);border-radius:12px;padding:0 13px;font-size:20px;color:var(--vlui-quiet)!important;margin:6px 0 12px}
+body.v68-ui .vlPaymentForm .vlPayInput:focus-within{border-color:var(--vlui-accent)!important;box-shadow:0 0 0 3px var(--vlui-selection)}
+body.v68-ui .vlPaymentForm .vlPayInput input{flex:1;min-width:0;height:48px!important;font-size:19px!important;font-weight:580;border:0!important;padding:0!important;background:transparent!important;outline:none!important;box-shadow:none!important}
+body.v68-ui .vlPaymentForm [role=alert]{font-size:13px;color:var(--negative)}
+body.v68-ui .vlPaymentForm .vlPayButtons{margin-top:22px}
+body.v68-ui .vlPaymentForm .vlPayButtons button{flex:auto;cursor:pointer;padding:11px 15px;border-radius:11px;border:1px solid var(--vlui-line);color:var(--vlui-ink);background:var(--vlui-paper);font-size:14px;font-weight:550}
+body.v68-ui .vlPaymentForm .vlPayButtons button[type=submit]{background:var(--vlui-action)!important;color:white!important;border-color:var(--vlui-action)!important}
+body.v68-ui .vlPaymentForm .vlPayButtons button:disabled{opacity:.55;cursor:default}
+}
+}

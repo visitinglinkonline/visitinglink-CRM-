@@ -1,0 +1,62 @@
+.crm-brand-suffix { white-space: nowrap; font-size: .9rem; font-weight: 700; }
+.crm-page .softwarebar p { margin: .35rem 0 0; }
+.crm-table { overflow-x: auto; margin-top: 16px; }
+.crm-table table { width: 100%; border-collapse: collapse; text-align: left; }
+.crm-table th, .crm-table td { padding: 12px; border-bottom: 1px solid currentColor; border-bottom-color: color-mix(in srgb, currentColor 12%, transparent); }
+.crm-table th { white-space: nowrap; }
+.crm-table small { display: block; margin-top: 4px; }
+.crm-table select, .crm-finance select, .crm-finance input { padding: 7px; border-radius: 7px; }
+.crm-empty, .crm-finance { padding: 16px; }
+.crm-finance label { display: inline-flex; align-items: center; gap: 8px; margin: 0 12px 8px 0; }
+.crm-details { display: grid; grid-template-columns: minmax(105px, max-content) minmax(0, 1fr); gap: 10px 16px; padding: 12px 0; }
+.crm-details dt { font-weight: 600; }
+.crm-details dd { margin: 0; overflow-wrap: anywhere; }
+@media (max-width: 700px) { .crm-page .softwarebar { flex-wrap: wrap; } }
+body.v68-ui .crm-login-logo {display:flex;align-items:center;justify-content:center;gap:10px}
+.crm-login-logo img {width:min(185px,55%);height:auto}
+body.v68-ui .top.pixelappbar .topin.pixelappbarin {
+ display:flex!important; align-items:center!important; justify-content:space-between!important;
+ flex-wrap:wrap!important; gap:10px!important; height:auto!important; padding:12px 3%!important;
+}
+body.v68-ui .top .vlos-brand {width:auto!important;flex:none!important}
+body.v68-ui .top .pixelnav.apple-top-slider {order:3;max-width:100%!important;overflow-x:auto!important}
+@media(min-width:901px){
+ body.v68-ui .top .topin .pixelnav.apple-top-slider {position:static!important;transform:none!important;flex:1 0 100%!important;display:flex!important;justify-content:center!important}
+}
+.crm-assignee {display:flex;align-items:center;gap:6px;white-space:nowrap}
+.crm-assignee .avatar {width:30px!important;height:30px!important;min-width:30px!important;border-radius:50%}
+.crm-profile .avatar {width:84px!important;height:84px!important;border-radius:50%}
+.crm-info {border:none;background:transparent;color:inherit;cursor:pointer;font-size:21px;line-height:1;padding:5px}
+.crm-kpis {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.crm-kpis button.card {text-align:left;cursor:pointer;display:grid;gap:10px;padding:18px;color:inherit}
+.crm-kpis strong {font-size:27px}
+.crm-kpis span {font-size:13px;font-weight:600}
+.crm-approval {padding:16px;background:#80808012;border-radius:15px;display:flex;flex-wrap:wrap;gap:10px}
+.crm-approval label {width:100%;display:grid;gap:7px}
+.crm-approval input {border:1px solid #8b919a;border-radius:9px;padding:10px}
+.crm-page .softwarebar,.crm-page .actions {flex-wrap:wrap;gap:10px}
+.crm-table {max-width:100%;overflow:auto!important}
+.crm-table td {font-size:13px}
+@media(max-width:900px){
+ .crm-kpis {grid-template-columns:repeat(2,minmax(0,1fr))}
+ body.v68-ui .top .pixelnav.apple-top-slider {justify-content:flex-start!important}
+}
+body.v68-ui #crm-header .topin.pixelappbarin {max-height:none!important;overflow:visible!important}
+body.v68-ui #crm-header nav.pixelnav {display:flex!important;visibility:visible!important}
+body.v68-ui #crm-header nav.pixelnav button[data-page] {display:flex!important;pointer-events:auto!important;opacity:1!important}
+body.v68-ui #login .vlos-logincard {max-height:94dvh!important;overflow-y:auto!important}
+body.v68-ui #login .vl-login-switch button {font-size:12px!important}
+.crm-login-method {display:block;background:transparent;color:inherit;font:inherit;border:0;padding:7px 0;text-decoration:underline;cursor:pointer}
+body.v68-ui header#crm-header.top.pixelappbar { overflow:visible!important; contain:none!important; height:auto!important; max-height:none!important }
+.crm-profile-menu { position:relative; margin-left:auto; font-size:14px; color:inherit }
+.crm-profile-menu summary { display:flex; align-items:center; gap:9px; padding:9px 14px; border:1px solid #91959b55; border-radius:24px; font-weight:600; cursor:pointer; list-style:none }
+.crm-profile-menu summary::-webkit-details-marker { display:none }
+.crm-profile-menu summary span:first-child { max-width:min(32vw,190px); overflow:hidden; white-space:nowrap; text-overflow:ellipsis }
+.crm-profile-menu summary b { background:#202124; color:white; padding:3px 7px; border-radius:16px; font-size:12px }
+.crm-profile-options { position:absolute; top:calc(100% + 8px); right:0; z-index:120; width:min(255px,90vw); padding:8px; max-height:65dvh; overflow:auto; background:white; color:#202124; border:1px solid #8883; border-radius:18px; box-shadow:0 10px 36px #0002 }
+.crm-profile-status { display:flex; align-items:center; justify-content:space-between; padding:12px; border-bottom:1px solid #8883; margin-bottom:5px }
+#crm-header .crm-profile-options button { display:block; background:transparent; border:0; border-radius:10px; padding:12px; width:100%; text-align:left; font:inherit; color:inherit; cursor:pointer }
+#crm-header .crm-profile-options button:is(:hover,:focus-visible) { background:#8882 }
+#crm-header .crm-profile-options button.crm-signout { color:#d23538 }
+body[data-theme="dark"] .crm-profile-options { background:#222226; color:white }
+body[data-theme="dark"] .crm-profile-menu summary b { background:white; color:#202124 }

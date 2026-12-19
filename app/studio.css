@@ -1,0 +1,313 @@
+/* Visitinglink identity. Crop the transparent margins of the original square logo. */
+.vl-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: .48em;
+  color: white;
+  font: 530 20px/1 var(--system);
+  letter-spacing: -.035em;
+  white-space: nowrap;
+}
+.vl-wordmark-image {
+  width: 8.25em;
+  aspect-ratio: 1040 / 237;
+  position: relative;
+  overflow: hidden;
+}
+.vl-wordmark-image img {
+  position: absolute;
+  width: 196.923%;
+  max-width: none;
+  height: auto;
+  left: -52.59%;
+  top: -373%;
+}
+.vl-mark-slash { font-size: 1.15em; font-weight: 300; opacity: .55 }
+.vl-intro-line {
+  height: 2px;
+  border-radius: 2px;
+  background: #eeeae3;
+  margin-top: 20px;
+  transform-origin: left;
+  animation: studio-draw 2.65s ease-out both;
+}
+@keyframes studio-draw { from { transform: scaleX(0) } to { transform: scaleX(1) } }
+@keyframes studio-arrive { from { opacity: 0; transform: translateY(6px) } to { opacity: 1; transform: translateY(0) } }
+
+body.vl-refined {
+  --accent: #5838ae;
+  --accent-wash: #f0ebff;
+  --link: var(--accent);
+  --canvas: #f7f7fa;
+}
+body.vl-refined[data-theme="dark"] {
+  --accent: #c6b4ff;
+  --accent-wash: #33294b;
+  --link: var(--accent);
+  --canvas: #121116;
+}
+body.vl-refined main.vl-entry {
+  display: grid;
+  grid-template-columns: 52% minmax(0,1fr);
+  background: var(--paper);
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  color: var(--ink);
+  font: 13px/1.5 var(--system);
+}
+.vl-wall {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: #151411;
+  isolation: isolate;
+}
+.vl-wall .vl-cover, .vl-wall::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: -2;
+}
+.vl-wall .vl-cover {
+  opacity: 0;
+  filter: grayscale(.88) brightness(.79) contrast(1.06);
+  transition: opacity 1s ease;
+}
+.vl-wall .vl-cover[data-current=true] { opacity: 1 }
+.vl-wall::after {
+  content: "";
+  background: linear-gradient(0deg, #0c0b09dc, transparent 46%);
+  z-index: -1;
+}
+.vl-wall-brand { position: absolute; left: 8%; bottom: 9% }
+.vl-wall .vl-wordmark { font-size: clamp(17px,1.5vw,22px) }
+.vl-wall.vl-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+}
+.vl-intro::after { background: linear-gradient(120deg, #0807059e, #07060554), #100f0c22 }
+.vl-intro .vl-wall-brand { position: static; animation: studio-arrive .65s ease-out both }
+.vl-intro .vl-wordmark { font-size: clamp(17px,2.1vw,24px) }
+.vl-wall .vl-skip, .vl-slide-controls {
+  position: absolute;
+  bottom: 9%;
+  right: 7%;
+  color: white;
+  display: flex;
+  align-items: center;
+}
+.vl-wall .vl-skip { padding: 10px 15px; background: #14131166; border: 1px solid #ffffff50; border-radius: 22px; font-size: 12px }
+.vl-wall .vl-slide-controls button {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 36px;
+  color: white;
+}
+.vl-slide-controls button span {
+  display: block;
+  width: 19px;
+  height: 2px;
+  background: #ffffff65;
+  border-radius: 2px;
+}
+.vl-slide-controls button[aria-pressed=true] span { background: white }
+.vl-wall button:focus-visible { outline-color: white }
+.vl-entry { --accent: #33312d; --accent-wash: #f0efec }
+body[data-theme=dark] .vl-entry { --accent: #f1eee8; --accent-wash: #373530 }
+.vl-entry-panel { display: grid; place-items: center; padding: 38px 8%; min-width: 0 }
+.vl-signin { width: 100%; max-width: 400px; animation: studio-arrive .3s ease-out both }
+.vl-entry .vl-signin h1 { margin: 0; font: 630 22px/1.25 var(--system); letter-spacing: -.035em; color: var(--ink) }
+.vl-entry .vl-signin > p { margin: 6px 0 22px; font-size: 12px; color: var(--secondary) }
+.vl-entry .vl-signin .preview-access {
+  padding: 10px 12px;
+  background: var(--wash);
+  border-radius: 9px;
+  color: var(--secondary) !important;
+  font-weight: 450;
+  font-variant-numeric: tabular-nums;
+  margin: 0 0 18px;
+}
+.vl-entry button, .vl-entry input, .vl-entry select {
+  font-family: var(--system);
+  font-size: 13px;
+  color: inherit;
+  appearance: auto;
+  min-width: 0;
+  box-sizing: border-box;
+}
+.vl-entry button { cursor: pointer; border: 0; background: transparent; font-weight: 520; padding: 0 }
+.vl-entry button:disabled { opacity: .6; cursor: wait }
+.vl-roles { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 7px; margin-bottom: 24px }
+.vl-entry .vl-roles button {
+  grid-column: span 2;
+  min-height: 39px;
+  font-size: 12px;
+  border-radius: 10px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  color: var(--secondary);
+}
+.vl-roles button:nth-child(-n+2) { grid-column: span 3 }
+.vl-entry .vl-roles button:hover { background: var(--wash) }
+.vl-entry .vl-roles button[aria-pressed=true] {
+  background: var(--accent-wash);
+  color: var(--accent);
+  border-color: color-mix(in srgb,var(--accent) 35%, transparent);
+  font-weight: 620;
+}
+.vl-entry #vlLoginForm { display: grid; gap: 17px; margin: 0; padding: 0 }
+.vl-entry .vl-field { display: grid; gap: 7px; min-width: 0 }
+.vl-field-label { display: flex; justify-content: space-between; align-items: baseline }
+.vl-entry .vl-field label { font-size: 12px; color: var(--ink); font-weight: 560; margin: 0 }
+.vl-entry .vl-field-label button { color: var(--accent); font-size: 12px }
+.vl-entry #vlLoginForm :is(input,select) {
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border: 1px solid var(--line);
+  padding: 0 13px;
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
+}
+.vl-entry #vlLoginForm .vl-secret input { padding-right: 45px }
+.vl-entry .vl-secret { position: relative }
+.vl-entry .vl-secret button { position: absolute; inset: 0 0 0 auto; width: 44px; color: var(--secondary); display: grid; place-items: center }
+.vl-entry :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.vl-entry .vl-entry-error { font-size: 12px; color: var(--negative) }
+.vl-entry .vl-submit {
+  width: 100%;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--paper);
+  min-height: 44px;
+  margin-top: 5px;
+  font-weight: 570;
+}
+.vl-entry .vl-submit:hover { opacity: .89 }
+
+/* Account and workspace navigation */
+#vl-workspace.app-shell { display: grid; grid-template-columns: 208px minmax(0,1fr); align-items: start }
+#vl-workspace #crm-header.vl-rail {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--paper);
+  border-right: 1px solid var(--line);
+  z-index: 70;
+}
+.vl-rail-inner { display: flex; flex-direction: column; height: 100%; padding: 27px 14px 16px; box-sizing: border-box }
+#crm-header .vl-home {
+  padding: 0 9px;
+  margin: 0 0 35px;
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+}
+.vl-home .vl-wordmark { font-size: 13px; color: var(--ink) }
+.vl-home .vl-wordmark-image { filter: brightness(0) }
+body[data-theme=dark] .vl-home .vl-wordmark-image { filter: none }
+.vl-home .vl-mark-slash { color: var(--accent); opacity: .65 }
+#crm-header .vl-sections {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  gap: 3px;
+  padding: 4px;
+  scrollbar-width: thin;
+}
+#crm-header .vl-sections button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex: none;
+  gap: 12px;
+  min-height: 41px;
+  padding: 10px 12px;
+  color: var(--secondary);
+  background: transparent;
+  font: 500 13px var(--system);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+#crm-header .vl-sections .vl-nav-ico { display: block !important; width: 17px !important; height: 17px !important; flex: none }
+#crm-header .vl-sections button:hover { background: var(--wash) }
+#crm-header .vl-sections button.active { color: var(--accent); background: var(--accent-wash); font-weight: 610 }
+#crm-header.vl-rail .crm-profile-menu { margin: auto 0 0; padding-top: 15px; border-top: 1px solid var(--line) }
+#crm-header.vl-rail summary { border: none; padding: 8px 10px; border-radius: 10px; gap: 8px; min-height: 40px }
+#crm-header .vl-identity { display: grid; gap: 2px; flex: 1; min-width: 0 }
+#crm-header .vl-identity strong, #crm-header .vl-identity small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#crm-header .vl-identity small { color: var(--secondary); font-weight: 400; font-size: 11px }
+#crm-header.vl-rail summary:hover { background: var(--wash) }
+#crm-header.vl-rail .crm-profile-options { top: auto; bottom: calc(100% + 6px); right: auto; left: 0; max-height: calc(100dvh - 118px) }
+#vl-workspace main.wrap { min-width: 0; align-self: start; padding: 30px clamp(18px, 2.6vw, 42px) 48px !important }
+#vl-workspace main button.btn:is(.dark,.button-primary) { background: #5432a9 !important; color: white !important }
+#vl-workspace main .order-tabs button.btn[aria-pressed=true] { background: var(--paper) !important; color: var(--accent) !important }
+#vl-workspace #overview .customer-initials { color: var(--accent) !important; background: var(--accent-wash) !important }
+#vl-workspace #overview .card { box-shadow: none !important }
+@media (min-width: 901px) and (max-width: 1160px) {
+  #vl-workspace #overview .dashbottom[data-finance] { grid-template-columns: repeat(2,minmax(0,1fr)) !important }
+  #overview .overview-panels { grid-template-columns: minmax(0,1.2fr) minmax(275px,1fr) }
+}
+@media (max-width: 900px) {
+  #vl-workspace.app-shell { display: block }
+  #vl-workspace #crm-header.vl-rail { height: auto; border: 0; border-bottom: 1px solid var(--line) }
+  .vl-rail-inner { padding: 8px 12px; flex-direction: row; align-items: center; justify-content: space-between }
+  #crm-header .vl-home { margin: 0; padding: 0 }
+  .vl-home .vl-wordmark { font-size: 11px }
+  #crm-header.vl-rail .crm-profile-menu { padding: 0; border: none; margin: 0 }
+  #crm-header.vl-rail .crm-profile-options { bottom: auto; top: calc(100% + 6px); right: 0; left: auto }
+  #crm-header .vl-identity small { display: none }
+  #crm-header .vl-sections {
+    position: fixed;
+    inset: auto 0 0;
+    flex-direction: row;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    overflow-x: auto;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    scrollbar-width: none;
+  }
+  #crm-header .vl-sections button { flex: 1 0 70px; flex-direction: column; font-size: 11px; gap: 5px; padding: 8px 6px }
+  #vl-workspace main.wrap { padding: 20px 12px calc(95px + env(safe-area-inset-bottom)) !important }
+}
+@media (max-width: 760px) {
+  body.vl-refined main.vl-entry { display: block }
+  .vl-wall { height: clamp(132px,26dvh,245px); position: relative }
+  .vl-wall:not(.vl-intro) .vl-wordmark { font-size: 13px }
+  .vl-wall-brand { bottom: 12%; left: 6% }
+  .vl-slide-controls { bottom: 9%; right: 4% }
+  .vl-wall .vl-slide-controls button { width: 26px }
+  .vl-wall::after { background: linear-gradient(0deg, #060505bd, transparent 65%) }
+  .vl-intro::after { background: #09080785 }
+  .vl-entry-panel { padding: 25px 6% calc(32px + env(safe-area-inset-bottom)) }
+  .vl-roles { margin-bottom: 18px }
+  .vl-entry .vl-signin > p { margin-bottom: 16px }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vl-intro .vl-wall-brand, .vl-intro-line, .vl-signin { animation: none }
+  .vl-wall .vl-cover { transition: none }
+}
+@media print {
+  #vl-workspace #crm-header.vl-rail { display: none }
+  #vl-workspace.app-shell { display: block }
+}

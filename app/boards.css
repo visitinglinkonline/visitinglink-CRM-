@@ -1,0 +1,216 @@
+/* Shared work boards. Keep print styles and the bill editor independent. */
+@media screen {
+#vl-workspace {
+  --tone:#595c96;
+  --lane:color-mix(in srgb,var(--paper) 94%,#63556f);
+}
+#vl-workspace [data-tone=plum]{--tone:#793f5b}
+#vl-workspace [data-tone=teal]{--tone:#306c65}
+#vl-workspace [data-tone=ochre]{--tone:#89592f}
+#vl-workspace [data-tone=indigo]{--tone:#565a95}
+body[data-theme=dark] #vl-workspace {--lane:#27272d;--tone:#bcbcf7}
+body[data-theme=dark] #vl-workspace [data-tone=plum]{--tone:#e3a4bf}
+body[data-theme=dark] #vl-workspace [data-tone=teal]{--tone:#91dacc}
+body[data-theme=dark] #vl-workspace [data-tone=ochre]{--tone:#edbc92}
+body[data-theme=dark] #vl-workspace [data-tone=indigo]{--tone:#bcbcf7}
+#vl-workspace .desk-toolbar {
+  display:flex; flex-wrap:wrap; align-items:center; gap:10px;
+  margin:16px 0; min-width:0;
+}
+#vl-workspace .desk-tabs,#vl-workspace #billing .bill-category-tabs {
+  display:flex!important;flex-wrap:wrap!important;gap:4px!important;padding:4px!important;
+  background:var(--lane)!important;border-radius:15px!important;max-width:100%;min-width:0;
+}
+#vl-workspace .desk-tabs button,#vl-workspace #billing .bill-category-tabs button {
+  background:transparent!important;border:0!important;border-radius:11px!important;
+  padding:7px 12px!important;font:550 12px/18px var(--system)!important;
+  color:var(--secondary)!important;cursor:pointer;white-space:nowrap;
+}
+#vl-workspace .desk-tabs button span {margin-left:6px;opacity:.77;font-size:11px}
+#vl-workspace .desk-tabs button:hover,#vl-workspace #billing .bill-category-tabs button:hover {color:var(--ink)!important}
+#vl-workspace .desk-tabs button[aria-pressed=true],#vl-workspace #billing .bill-category-tabs button.active {
+  background:var(--paper)!important;color:var(--ink)!important;box-shadow:0 1px 4px #2418301a!important;
+}
+#vl-workspace .desk-toolbar :is(input,select) {
+  width:auto!important;min-width:0!important;max-width:100%!important;height:39px!important;
+  border:1px solid var(--line)!important;border-radius:11px!important;padding:0 12px!important;
+  background-color:var(--paper)!important;color:var(--ink)!important;font:400 12px var(--system)!important;
+}
+#vl-workspace .desk-toolbar input[type=search]{flex:1 1 175px;max-width:320px!important;margin-left:auto}
+#vl-workspace .crm-finance .period-bar {justify-content:space-between;align-items:flex-end;margin:0 0 18px;gap:16px}
+#vl-workspace .crm-finance .period-bar > :is(div,label) {display:grid!important;gap:7px!important;margin:0!important;min-width:0}
+#vl-workspace .period-label {white-space:nowrap;color:var(--secondary);font:550 12px/16px var(--system)}
+#vl-workspace .crm-finance .period-bar input {height:40px!important;width:185px!important;}
+#vl-workspace .finance-totals>div {padding:12px 14px;border-radius:12px;background:var(--wash)}
+#vl-workspace .finance-totals>div:last-child {background:color-mix(in srgb,var(--tone) 8%,var(--paper))}
+#vl-workspace :is(.desk-board,.desk-cards,.desk-lead-grid) {display:grid;align-items:start;gap:12px;min-width:0}
+#vl-workspace .desk-board {grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+#vl-workspace .desk-lane,#vl-workspace #sales .vl-day-block {
+  min-width:0;background:var(--lane)!important;padding:9px!important;border-radius:18px!important;
+  border:1px solid color-mix(in srgb,var(--line) 60%,transparent)!important;
+}
+#vl-workspace .desk-heading {display:flex;align-items:center;gap:10px;padding:4px 4px 13px}
+#vl-workspace .desk-heading b,#vl-workspace .desk-avatar {
+  display:grid;place-items:center;min-width:36px;height:36px;padding:0 6px;
+  border-radius:11px;background:var(--tone);color:var(--paper);font:650 14px var(--system);
+}
+#vl-workspace .desk-heading h2 {margin:0!important;font:620 13px var(--system)!important;color:var(--tone)!important}
+#vl-workspace .desk-lane:only-child {grid-column:1/-1}
+#vl-workspace .desk-lane:only-child .desk-cards,#vl-workspace .desk-lead-grid {grid-template-columns:repeat(auto-fill,minmax(min(100%,265px),1fr))}
+#vl-workspace .desk-card {
+  position:relative;display:flex;flex-direction:column;gap:8px;min-width:0;
+  padding:15px;background:var(--paper);border-radius:14px;border:1px solid color-mix(in srgb,var(--line) 55%,transparent);
+  box-shadow:0 2px 4px #23162f05;overflow-wrap:anywhere;color:var(--secondary);font:400 12px/1.45 var(--system);
+}
+#vl-workspace .desk-card h3 {margin:3px 0 0!important;color:var(--ink)!important;font:620 14px/1.35 var(--system)!important}
+#vl-workspace .desk-card p {margin:0!important;color:var(--secondary)!important;font:400 12px/1.5 var(--system)!important}
+#vl-workspace .desk-card h3+p{margin-top:-5px!important}
+#vl-workspace .desk-top,.desk-stage-top,.desk-people,.desk-person,.desk-name,.desk-assign {display:flex;align-items:center;gap:8px;min-width:0}
+#vl-workspace .desk-top,.desk-stage-top {justify-content:space-between;flex-wrap:wrap}
+#vl-workspace .staff-profile .desk-top {align-items:flex-start;margin-bottom:3px}
+#vl-workspace .desk-amount {color:var(--tone);font-size:13px;font-weight:620}
+#vl-workspace .desk-tag,#vl-workspace .desk-stage-top em {
+  padding:4px 9px;border-radius:30px;background:color-mix(in srgb,var(--tone) 10%,var(--paper));
+  font:550 11px/16px var(--system);color:var(--tone)
+}
+#vl-workspace :is([data-late=true] .desk-tag,.desk-tag[data-due=true]){--tone:var(--negative)}
+#vl-workspace .desk-card .avatar {
+  display:inline-grid!important;place-items:center;flex:none!important;overflow:hidden!important;
+  width:38px!important;height:38px!important;border-radius:12px!important;
+  background:color-mix(in srgb,var(--tone) 11%,var(--paper))!important;color:var(--tone)!important;border:0!important;
+}
+#vl-workspace .desk-card .avatar img {height:100%!important;width:100%!important;object-fit:cover!important}
+#vl-workspace .staff-profile .desk-top>.avatar {
+  width:88px!important;height:88px!important;border-radius:19px!important;font:600 14px var(--system)!important
+}
+#vl-workspace .desk-contact {display:grid;gap:3px;margin:3px 0}
+#vl-workspace .desk-contact a {color:var(--secondary);text-decoration:none}
+#vl-workspace .desk-contact a:hover {color:var(--link);text-decoration:underline}
+#vl-workspace .desk-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:4px 0 0;border-block:1px solid var(--line);padding:11px 0}
+#vl-workspace .desk-stats div {display:flex;flex-direction:column-reverse;align-items:center;justify-content:flex-end;gap:2px;text-align:center}
+#vl-workspace .desk-stats div+div {border-left:1px solid var(--line)}
+#vl-workspace .desk-stats dt {font-size:11px;color:var(--secondary)}
+#vl-workspace .desk-stats dd {margin:0;color:var(--ink);font-weight:600}
+#vl-workspace .desk-actions {display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:5px}
+#vl-workspace .desk-actions :is(button,a,select) {
+  flex:1 1 auto;display:inline-flex!important;align-items:center;justify-content:center;min-width:0!important;
+  max-width:100%;height:auto!important;min-height:32px;padding:6px 9px!important;
+  border:1px solid var(--line)!important;border-radius:9px!important;cursor:pointer;
+  background:var(--paper)!important;color:var(--ink)!important;font:550 11.5px/16px var(--system)!important;text-decoration:none;
+}
+#vl-workspace .desk-actions :is(button:last-child,.desk-update,.primary) {
+  background:color-mix(in srgb,var(--tone) 9%,var(--paper))!important;color:var(--tone)!important;border-color:transparent!important
+}
+#vl-workspace .desk-actions .desk-delete:last-child {color:var(--negative)!important;background:var(--paper)!important;border-color:var(--line)!important}
+#vl-workspace .desk-actions :is(button,a):hover {border-color:var(--tone)!important}
+#vl-workspace .desk-note {white-space:pre-wrap;padding:9px 10px;background:var(--wash);border-radius:9px}
+.desk-people {flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.desk-person,.desk-name {color:var(--ink)}
+#vl-workspace .desk-card :is(.desk-person,.desk-assign) .avatar {width:26px!important;height:26px!important;border-radius:50%!important}
+.desk-checks {display:grid;gap:5px}
+.desk-checks progress {width:100%;accent-color:var(--tone)}
+.desk-checks label {display:flex;align-items:center;gap:6px}
+.desk-empty {padding:35px;text-align:center;color:var(--secondary);background:var(--paper);border-radius:15px}
+#vl-workspace #sales .desk-dept {display:contents}
+#vl-workspace #sales .vl-dept-head {grid-column:1/-1}
+#vl-workspace #sales .desk-lead-grid {margin-top:9px;gap:10px}
+#vl-workspace #sales .desk-lead {cursor:pointer;align-self:stretch}
+.desk-lead:nth-of-type(3n+1){--tone:#306c65}
+.desk-lead:nth-of-type(3n+2){--tone:#793f5b}
+body[data-theme=dark] .desk-lead {--tone:#bcbcf7}
+.desk-assign {flex:1 0 100%;border-top:1px solid var(--line);padding-top:9px}
+.desk-assign select {width:100%}
+.desk-requirement,.desk-follow {display:grid;gap:2px}
+.desk-name {flex-wrap:wrap}
+#vl-workspace #billing :is(.bill-filter-panel,.bill-collapse,.bill-table-wrap,.bill-monthly-insights,.bill-card-new) {
+  background:var(--paper)!important;border:1px solid var(--line)!important;border-radius:15px!important;box-shadow:none!important
+}
+#vl-workspace #billing .bill-filter-row {gap:10px!important;flex-wrap:wrap!important}
+#vl-workspace #billing .bill-table :is(th,td) {padding:13px 12px!important;border-color:var(--line)!important;font-size:12px!important}
+#vl-workspace #billing .bill-table th,#vl-workspace #billing .bill-table tbody tr:hover {background:var(--wash)!important}
+#vl-workspace #billing .bill-row-actions button {border-radius:9px!important;font-size:11px!important}
+}
+@media screen and (max-width:650px) {
+  #vl-workspace .desk-toolbar :is(input[type=search],select),#vl-workspace .period-bar>label,#vl-workspace .crm-finance .period-bar input {width:100%!important;max-width:100%!important;margin:0}
+  #vl-workspace .period-bar .desk-tabs {display:grid!important;grid-template-columns:1fr 1fr}
+  #vl-workspace .period-bar>div {width:100%}
+  #vl-workspace .desk-tabs button {padding-inline:9px!important}
+}
+
+/* The building belongs to the opening screen only. */
+.vl-wall.vl-intro {background:#102036}
+.vl-wall.vl-intro .vl-cover {
+  object-position:50% 0%;
+  filter:grayscale(1) contrast(1.03) brightness(1.12);
+  transition:none;
+}
+.vl-wall.vl-intro::after {
+  background:linear-gradient(180deg,rgba(32,58,86,.37),rgba(8,24,45,.64) 51%,rgba(6,17,32,.42));
+}
+.vl-intro .vl-wall-brand {filter:drop-shadow(0 2px 10px #05112140)}
+
+@media screen {
+  #vl-workspace .crm-page .crm-order-list tbody td,
+  #vl-workspace .crm-page .crm-order-list tbody td:first-child strong {
+    font:500 11.5px/1.45 var(--system)!important;
+    font-variant-numeric:tabular-nums!important;
+  }
+  #vl-workspace .crm-page .crm-order-list tbody td:first-child strong {font-weight:600!important}
+  #vl-workspace .crm-page .crm-order-list tbody td small {font:400 11px/1.45 var(--system)!important}
+  #vl-workspace .crm-page .crm-order-list tbody td :is(select,.open-order) {font-size:11.5px!important}
+  #vl-workspace .modal:has(.order-contact) .modal-header h3 {font-size:14px!important}
+  #vl-workspace .modal .order-contact :is(dt,dd,a) {font-size:12px!important}
+  #vl-workspace #team .desk-board,
+  #vl-workspace #team .desk-lane:only-child .desk-cards {
+    grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));
+    gap:16px;
+  }
+  #vl-workspace #team .desk-board {grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr))}
+  #vl-workspace #team .staff-profile {padding:16px;gap:12px}
+  #vl-workspace #team .staff-heading {
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;
+  }
+  #vl-workspace #team .staff-heading>.avatar {
+    width:clamp(68px,8vw,90px)!important;height:clamp(68px,8vw,90px)!important;
+    border-radius:18px!important;font:600 14px var(--system)!important;
+  }
+  #vl-workspace #team .staff-heading>.avatar img {object-position:50% 35%!important}
+  #vl-workspace #team .staff-heading h3 {margin:0 0 8px!important}
+  #vl-workspace #team .staff-heading p {color:var(--tone)!important;font-weight:500!important}
+  #vl-workspace #team .staff-heading .crm-info {
+    align-self:start;display:grid;place-items:center;background:var(--wash)!important;
+    width:30px;height:30px;border-radius:50%;color:var(--tone);padding:0;
+  }
+  #vl-workspace #team .desk-stats {grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:12px 0 0;border-bottom:0}
+  #vl-workspace #team .desk-stats dd {font-size:13px}
+  #vl-workspace #team .desk-actions {padding:0;display:grid;grid-template-columns:1fr auto}
+  #vl-workspace #team .desk-actions .desk-delete {padding-inline:16px!important}
+  #vl-workspace #sales .desk-lead .desk-top {flex-wrap:nowrap;align-items:flex-start}
+  #vl-workspace #sales .desk-lead .desk-top strong {padding-block:6px}
+  #vl-workspace #sales .desk-lead .v22-whatsapp {
+    display:inline-grid!important;position:static!important;place-items:center;flex:0 0 34px;
+    width:34px!important;height:34px!important;padding:0!important;border-radius:50%!important;
+    border:0!important;box-shadow:none!important;background:#e5f6ed!important;color:#11774b!important;cursor:pointer;
+  }
+  #vl-workspace #sales .desk-lead .v22-whatsapp:hover {background:#ccf0dc!important}
+  #vl-workspace #sales .desk-lead .v22-whatsapp svg {display:block!important;width:19px!important;height:19px!important;fill:currentColor!important}
+  #vl-workspace #sales .desk-call-state {
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;
+    border-top:1px solid var(--line);padding-top:10px;margin-top:auto;
+  }
+  #vl-workspace #sales .desk-call-state>div {min-width:0;max-width:100%;flex:1 1 130px}
+  #vl-workspace #sales .desk-call-state .desk-assign {border:0;padding:0;justify-content:flex-end}
+  #vl-workspace #sales .desk-call-state .desk-assign select {
+    width:100%!important;min-width:0!important;max-width:155px!important;height:32px!important;
+    color:var(--ink)!important;background-color:var(--paper)!important;border:1px solid var(--line)!important;
+    border-radius:9px!important;padding:0 6px!important;font:500 11.5px var(--system)!important;
+  }
+  #vl-workspace #sales .desk-call-state+.desk-actions {margin-top:0}
+  #vl-workspace #sales .desk-call-state .desk-tag {--tone:var(--caution)}
+  #vl-workspace #sales .desk-call-state .desk-tag[data-called=true] {--tone:var(--positive)}
+}
+@media screen and (max-width:420px) {
+  #vl-workspace #team .staff-heading {gap:9px}
+  #vl-workspace #team .staff-profile {padding:12px}
+  #vl-workspace #team .desk-stats dt {font-size:10.5px}
+}

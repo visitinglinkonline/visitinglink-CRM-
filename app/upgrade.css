@@ -1,0 +1,318 @@
+.vl-tools,
+.months,
+.stars,
+.score {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 10px 0;
+}
+.vl-tools button,
+.vl-fold button,
+.suite button,
+.months button,
+.suite a.vio,
+.vl-tools select {
+  font: 600 13px/1.3 system-ui;
+  padding: 10px 14px;
+  border: 1px solid #dedee8;
+  border-radius: 11px;
+  color: #38334c;
+  background: white;
+  cursor: pointer;
+  max-width: 100%;
+}
+.vl-tools [aria-pressed="true"],
+.suite .vio,
+.suite button[aria-pressed="true"],
+.months [aria-pressed="true"] {
+  background: #5533ae;
+  color: white;
+  border-color: #5533ae;
+}
+.vl-tools input:not([type="checkbox"]) {
+  flex: 1;
+  min-width: 120px;
+}
+.vl-tools .v22-whatsapp {
+  position: static !important;
+  display: inline-flex !important;
+  padding: 7px;
+  color: #047a4d;
+}
+.modalhead:has(.vl-tools) > div:first-child {
+  flex: 1;
+}
+.modalhead .vl-tools {
+  margin: 0;
+}
+.vl-fold {
+  margin: 10px 0;
+  padding: 12px 16px;
+  border: 1px solid #e2e0ed;
+  border-radius: 14px;
+  background: #faf9ff;
+  color: #27243b;
+}
+.vl-fold summary {
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 14px;
+}
+.vl-fold[open] summary {
+  margin-bottom: 12px;
+}
+.vl-fold .form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+  gap: 10px;
+}
+.suite,
+.paper {
+  font-family:
+    Inter,
+    -apple-system,
+    system-ui,
+    sans-serif;
+  line-height: 1.5;
+}
+.suite h1 {
+  font-size: clamp(25px, 3vw, 35px);
+  letter-spacing: -0.045em;
+  margin: 10px 0;
+}
+.suite h3,
+.paper h2 {
+  letter-spacing: -0.03em;
+  margin: 10px 0;
+}
+.suite header,
+.months,
+.stars {
+  justify-content: space-between;
+}
+.suite label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.suite input:not([type="checkbox"]),
+.suite textarea,
+.suite select,
+.vl-tools input:not([type="checkbox"]) {
+  border: 1px solid #dadbe7;
+  background: white;
+  color: #23202e;
+  padding: 11px;
+  border-radius: 10px;
+  min-width: 0;
+  max-width: 100%;
+  font: 400 15px/1.4 system-ui;
+}
+.suite [role="alert"] {
+  color: #ad3333;
+}
+.suite .tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(265px, 100%), 1fr));
+  gap: 18px;
+  margin: 20px 0;
+}
+.tiles article,
+.paper {
+  background: white;
+  color: #231e32;
+  border: 1px solid #e5e4ed;
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 6px 26px #1e124006;
+  overflow-wrap: anywhere;
+}
+.tiles article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.tiles p,
+.suite p {
+  font-size: 15px;
+  color: #67637b;
+  line-height: 1.65;
+}
+.tiles p {
+  flex: 1;
+  margin: 12px 0;
+}
+.tiles strong {
+  font-size: 21px;
+  color: #5134ad;
+}
+.tiles del {
+  color: #898399;
+  font-size: 15px;
+  font-weight: 400;
+}
+.tiles .art {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 135px;
+  background: linear-gradient(125deg, #251362, #8663f9);
+  border-radius: 14px;
+  color: white;
+  padding: 12px;
+  gap: 8px;
+  font-weight: 600;
+}
+.tiles .a1 {
+  background: linear-gradient(125deg, #7a304e, #e7997f);
+}
+.tiles .a2 {
+  background: linear-gradient(125deg, #063b48, #38ac9e);
+}
+.art svg {
+  width: 52%;
+}
+.customer {
+  background: #f8f8fc;
+  color: #221f30;
+  min-height: 100dvh;
+  padding: 20px max(16px, calc((100% - 1080px) / 2)) 80px;
+  overflow: auto;
+  height: 100dvh;
+}
+.customer header,
+.booking-card .booking-brand {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  padding: 15px 0;
+  background: inherit;
+}
+.customer header {
+  background: #f8f8fc;
+}
+.customer .paper,
+.suite form.paper {
+  margin: 22px auto;
+  padding: clamp(18px, 4vw, 36px);
+  max-width: 610px;
+  display: grid;
+  gap: 16px;
+  scroll-margin-top: 92px;
+}
+.stars button {
+  padding: 2px 4px;
+  border: 0;
+  font-size: 26px;
+}
+.score meter {
+  accent-color: #5734b0;
+  margin-left: auto;
+  width: 38%;
+}
+.growth {
+  width: 100%;
+  display: block;
+  cursor: pointer;
+}
+.months {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+}
+.months button {
+  border: 0;
+  font-size: 12px;
+  padding: 5px;
+}
+.brand-live {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+.brand-live .vl-wordmark,
+.brand-live .vl-wordmark-image {
+  color: #141318;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  font: 600 clamp(11px, 3vw, 17px) / 1 system-ui;
+}
+.brand-live .vl-wordmark-image {
+  filter: brightness(0);
+  animation: unfold 6s infinite;
+}
+.brand-live .vl-wordmark-image img {
+  width: 196.923%;
+  background: transparent;
+  height: auto;
+}
+.brand-live .vl-face g {
+  animation: eyes 6s infinite;
+  transform-origin: 24px 21px;
+}
+@keyframes eyes {
+  0%,
+  4%,
+  43%,
+  47%,
+  100% {
+    transform: scaleY(1);
+  }
+  2%,
+  45% {
+    transform: scaleY(0.08);
+  }
+}
+@keyframes unfold {
+  0%,
+  4%,
+  100% {
+    clip-path: inset(0 100% 0 0);
+  }
+  16%,
+  95% {
+    clip-path: inset(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-live * {
+    animation: none !important;
+  }
+}
+@media (max-width: 600px) {
+  .customer .paper {
+    gap: 10px;
+  }
+  .stars {
+    display: block;
+  }
+  .art {
+    max-height: 160px;
+  }
+  .vl-tools select {
+    max-width: 230px;
+  }
+  .booking-brand > span {
+    max-width: 105px;
+  }
+}
+.paper form {
+  display: grid;
+  gap: 12px;
+}
+.paper summary {
+  cursor: pointer;
+}
+.score {
+  justify-content: space-between;
+}
+.paper select {
+  max-width: 100%;
+}
+.suite .paper {
+  margin-bottom: 22px;
+}

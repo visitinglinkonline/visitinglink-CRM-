@@ -1,0 +1,194 @@
+"lib/client/api.js":function(module,exports,require,React){
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.api = api;
+const business_1 = require("lib/client/business.js");
+/*invoiceValidation*/
+const user = { role: 'admin', name: 'Super Admin', username: 'Preview', memberId: 'admin', apps: [] };
+let data = { ...business_1.EMPTY_STATE, hosts: [{ id: 'admin', name: 'Super Admin' }], designers: [], taskTeam: [], teamPosts: [], corrections: [], reviewsSummary: [], pendingProofs: 0 };
+const sampleLead={id:'demo-vl-lead',name:'Arnav Sharma',company:'Studio North',phone:'0000000000',email:'',city:'Varanasi',state:'',service:'Website',services:{Website:'interested'},stage:'Proposal Sent',temp:'Warm',quote:15600,deal:15600,advance:0,paid:0,delivery:'',follow:'',followTime:'',collectionDate:'',collectionTime:'',collectionOwner:'',collectionPriority:'Medium',collectionNote:'',notes:'Fictional example for the milestone preview.',pinned:true,pinLabel:'Warm',createdAt:new Date().toISOString()};
+data.leads=[sampleLead];data.documents=[];try{let saved=localStorage.getItem('vl-dec18-preview');if(saved)data=JSON.parse(saved)}catch{}
+if(data.profile?.name)user.name=data.profile.name
+if(!data.team.length&&data.leads.some(l=>l.id==='demo-vl-lead')&&!data.teamInitialized){
+ data.teamInitialized=true
+ data.team=[['rohan','Rohan Mehta','Sales Executive','sales'],['neha','Neha Rao','Project Manager','teamlead'],['aman','Aman Jain','Developer','team']].map(([id,name,role,accessRole],i)=>({id:'sample-'+id,name,role,accessRole,active:true,avatar:i?'':'/sales.webp',assignedLeadIds:[],sample:true}))
+ data.taskTeam=data.team
+}
+/*seed*/
+function saveDemo(){try{localStorage.setItem('vl-dec18-preview',JSON.stringify(data))}catch{}}
+
+async function requestCRM(path, options = {}) { const body = typeof options.body === 'string' ? JSON.parse(options.body) : {}; const endpoint = path.split('?')[0]; if(endpoint==='/api/upload'&&options.body instanceof FormData){
+ const f=options.body.get('file')
+ if(!f||!['image/png','image/webp','image/jpeg'].includes(f.type)||f.size>8000000)throw Error('Use a PNG, JPEG or WebP photo under 8 MB.')
+ const bitmap=await createImageBitmap(f)
+ const canvas=document.createElement('canvas'),ratio=Math.min(1,400/Math.max(bitmap.width,bitmap.height))
+ canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio))
+ canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height);bitmap.close()
+ return {url:canvas.toDataURL('image/webp',.87)}
+} if (endpoint === '/api/auth') {
+    if (body.action && body.action !== 'logout')
+        throw Error('Security changes are disabled in demo.');
+    return { authenticated: true, user };
+} if (endpoint === '/api/state') {
+    if (options.method === 'POST') {
+        const op0=body.operation||{}
+        if(op0.type==='settings'){data.localSettings={...data.localSettings,...op0,rev:(op0.rev||0)+1}}
+else if(op0.type==='assignGroup')await vlApply(data,op0,user)
+        else if(['rotateMember','inviteMember','pullBoard'].includes(op0.type)){}
+        else if (body.operation?.type === 'replaceState') data=structuredClone(body.operation.data);
+        else if(body.operation?.type==='upsertBillingDocument'){const doc=body.operation.document;
+          const issue=validateBill(data,doc,user,true,op0.payment)
+          if(issue)throw Error(issue)
+          doc.updatedAt=new Date().toISOString()
+          data.documents=[doc,...data.documents.filter(x=>x.id!==doc.id)];const lead=data.leads.find(x=>x.id===doc.leadId);if(lead){let total=business_1.documentTotals(doc).grand;invoiceHandoff(data,doc,total);if(['invoice','sales_invoice'].includes(doc.kind)){lead.deal=total;lead.paid=Number(doc.paid||0)}else{lead.quote=total;lead.stage='Proposal Sent'}}}
+        else if(op0.type==='renameOwner'){
+ if(!op0.name?.trim())throw Error('Enter your name')
+ user.name=op0.name.trim()
+ data.profile={...data.profile,name:user.name}
+}
+else if(['milestone','demoMilestonePayment'].includes(op0.type)){
+ const p=op0.plan||await window.samplePlan(op0.id)
+ if(!p||p.selected===null)throw Error('Choose a package first.')
+ if(!p.billId){p.billId="demo-work-"+p.id;p.bill="INV-WORK-"+p.id.slice(-6)}
+ syncHandoff(data,projectHandoff(p))
+ const lead=data.leads.find(x=>x.id===p.id);if(!lead)throw Error('Linked lead missing');let doc=data.documents.find(x=>x.id===p.billId&&x.leadId===p.id);if(doc&&!doc.items?.some(i=>i.id==='work-plan')){
+ const info=projectHandoff(p)
+ if(info){doc.paid=Math.max(doc.paid||0,info.paid);lead.paid=info.paid;lead.deal=p.total;lead.stage='Converted / Payment Done'}
+ saveDemo()
+ return {data:structuredClone(data),user}
+}if(!doc){p.billId='demo-work-'+p.id;p.bill='INV-WORK-'+p.id.slice(-6);doc={id:p.billId,leadId:p.id,kind:'invoice',title:'Invoice',number:p.bill,clientName:p.company||p.name,date:new Date().toISOString().slice(0,10),seller:{},termRows:[]};data.documents.unshift(doc)}const pack=p.packages[p.selected];doc.items=[{id:'work-plan',name:pack.name,details:pack.detail,qty:1,rate:pack.price,amount:pack.price}];if(p.cms)doc.items.push({id:'work-cms',name:'CMS add-on',details:'Content management system',qty:1,rate:10000,amount:10000});doc.discount=Math.round((pack.price+(p.cms?10000:0)-p.total)*100)/100;doc.gstRate=0;doc.gstMode='inclusive';doc.additionalCharges=[];const amounts=wkAmounts(p);const paid=p.steps.reduce((sum,step,i)=>sum+(step.paid?amounts[i]:0),0);doc.paid=paid;doc.status=paid>=p.total?'paid':paid?'partial':'draft';lead.advance=p.steps[0].paid?amounts[0]:0;lead.paid=paid-lead.advance;lead.payment2=0;lead.payment3=0;lead.payment4=0;lead.deal=p.total;if(p.steps[0].paid){const svc=require('lib/services.js');if(svc.products.includes(p.service))svc.applyServices(lead,{...svc.serviceMap(lead),[p.service]:'bought'});lead.stage='Converted / Payment Done';lead.paymentDate=new Date().toISOString();}}
+        else if(body.operation?.type==='saveMember'){
+ const m=body.operation.member
+ if(!m?.id||!m.name)throw Error('Member details missing')
+ if(!canOwn(m,'Sales'))m.assignedLeadIds=[]
+ data.team=[m,...data.team.filter(x=>x.id!==m.id)]
+ for(const a of data.appointments)if(!canOwn(m,'Appointments')){
+ if(a.host===m.id)a.host='admin'
+ a.attendees=(a.attendees||[]).filter(i=>i!==m.id)
+ }
+ data.taskTeam=data.team
+}
+else if(body.operation?.type==='deleteMember'){
+ const mid=body.operation.member.id
+ data.team=data.team.filter(m=>m.id!==mid)
+ for(const a of data.appointments){if(a.host===mid)a.host='admin';a.attendees=(a.attendees||[]).filter(i=>i!==mid)}
+ for(const t of data.tasks)if(t.assignee===mid||t.assignees?.includes(mid))await vlApply(data,{id:t.id,kind:'Tasks',ids:(t.assignees||[]).filter(i=>i!==mid)},user)
+}
+else if(body.operation?.type==='assignLeadsToSales'){
+ const {leadIds,memberId}=body.operation
+ data.adminLeadIds=[...(data.adminLeadIds||[]).filter(id=>!leadIds.includes(id)),...(memberId==='admin'?leadIds:[])]
+ data.team=data.team.map(m=>({...m,assignedLeadIds:[...(m.assignedLeadIds||[]).filter(id=>!leadIds.includes(String(id))),...(m.id===memberId?leadIds:[])]}))
+}
+else if(['saveLead','upsertLead'].includes(body.operation?.type)){
+ const {lead,owner}=body.operation
+ if(!lead?.id)throw Error('Lead missing')
+ const previous=data.leads.find(x=>x.id===lead.id)
+ const updated={...previous,...lead}
+ require('lib/services.js').applyServices(updated,updated.services||{})
+ data.leads=[updated,...data.leads.filter(x=>x.id!==lead.id)]
+ if(Array.isArray(owner))await vlApply(data,{kind:'Sales',ids:owner,id:lead.id},user)
+ const picked=leadOwners(data,lead.id)
+ if(updated.follow!==previous?.follow||updated.followTime!==previous?.followTime){
+ const slot=data.appointments.find(x=>x.leadId===lead.id&&x.status==='Follow-up')
+ if(updated.follow){
+ const fields={leadId:lead.id,date:updated.follow,time:updated.followTime||'10:00',client:lead.name||lead.company,title:lead.service||'Sales call',status:'Follow-up'}
+ if(slot)Object.assign(slot,fields)
+ else data.appointments.push({...fields,id:crypto.randomUUID(),host:picked[0]||user.memberId||'admin',attendees:picked.slice(1),duration:30})
+ }else if(slot)slot.status='Cancelled'
+ }
+ if(typeof owner==='string')data.team=data.team.map(m=>m.accessRole==='sales'?{...m,assignedLeadIds:[...(m.assignedLeadIds||[]).filter(id=>id!==lead.id),...(owner===m.id?[lead.id]:[])]}:m)
+}
+else if(['updateServices','logCallOutcome'].includes(body.operation?.type)){
+ const op=body.operation,l=data.leads.find(x=>x.id===op.leadId)
+ if(!l)throw Error('Lead missing')
+ require('lib/services.js').applyServices(l,op.services||{})
+ if(op.pin){l.pinned=!!op.pin.active;l.pinLabel=l.pinned?op.pin.label:''}
+ if(op.type==='logCallOutcome'){
+ const now=new Date().toISOString()
+ l.callStatus=op.status;l.lastCallPicked=op.picked;l.lastCallAt=now;l.callAttempts=(l.callAttempts||0)+1
+ l.callHistory=[{...op,id:op.eventId,at:now},...(l.callHistory||[])]
+ l.follow=op.follow;l.followTime=op.followTime
+ if(op.topic&&['converted','not_interested'].includes(op.status))require('lib/services.js').applyServices(l,{...l.services,[op.topic]:op.status==='converted'?'bought':'declined'})
+ if(op.slotId&&!op.meeting&&!op.follow){
+ const slot=data.appointments.find(x=>x.id===op.slotId)
+ if(slot)slot.status=op.status==='not_interested'?'Cancelled':op.status==='converted'||op.status==='connected'?'Confirmed':slot.status
+ }
+ if(op.status==='converted')l.stage='Converted / Payment Done'
+ if(op.meeting||op.follow){
+ const slots=data.appointments||(data.appointments=[])
+ const prevSlot=slots.find(v=>v.id===op.slotId),picked=leadOwners(data,l.id)
+ const slot={id:op.slotId||op.eventId,leadId:l.id,client:l.name||l.company,title:op.topic||l.service||'Sales call',host:prevSlot?.host||picked[0]||user.memberId||'admin',duration:30,attendees:prevSlot?.attendees||picked.slice(1),name:l.name,phone:l.phone,date:op.meeting?.date||op.follow,time:op.meeting?.time||op.followTime,link:op.meeting?.link||'',status:op.meeting?'Confirmed':'Follow-up',note:op.note}
+ data.appointments=[slot,...slots.filter(s=>s.id!==slot.id)]
+ }
+ }
+}
+else if(body.operation?.type==='importLeads'){
+ const op=body.operation,now=new Date().toISOString()
+ const report=business_1.analyseLeadImport(data.leads,op.leads)
+ const summary={added:0,replaced:0,skippedExisting:0,invalid:report.invalidCount,repeated:report.repeatedCount,ambiguous:report.ambiguousCount}
+ for(const d of report.diagnostics){
+ if(!['new','existing'].includes(d.classification))continue
+ const incoming=op.leads[d.index]
+ const entry={...incoming,imported:true,importedAt:now,importId:op.importId,importFileName:op.fileName}
+ if(d.classification==='new'){data.leads.push(entry);summary.added++;continue}
+ if(op.duplicateMode!=='replace'){summary.skippedExisting++;continue}
+ const prev=data.leads[d.existingIndex]
+ for(const key of ['name','company','phone','email','city','state','submittedAt','metaCreatedTime','externalLeadId'])if(entry[key])prev[key]=entry[key]
+ if(entry.formFields?.length)prev.formFields=entry.formFields
+ prev.lastMetaImportAt=now
+ summary.replaced++
+ }
+ data.importHistory=[{id:op.importId,fileName:op.fileName,at:now,...summary},...(data.importHistory||[])]
+ ;saveDemo()
+ return {data:structuredClone(data),user,importSummary:summary}
+}
+else if(['copied','setSalesTag','saveQuoteDetails'].includes(body.operation?.type)){
+ const op=body.operation,l=data.leads.find(x=>x.id===op.leadId)
+ if(!l)throw Error('Lead missing')
+ if(op.type==='copied')l.copiedAt=new Date().toISOString()
+ if(op.type==='setSalesTag')l.salesTags=[...(l.salesTags||[]).filter(x=>x!==op.tag),...(op.active?[op.tag]:[])]
+ if(op.type==='saveQuoteDetails'){l.quote=op.amount;l.quotationId=op.quotationId}
+}
+else if(body.operation?.type==='book'){
+ const a={...body.operation.item}
+ if(a.status==='Cancelled')a.cancelReason=a.result||'Cancelled'
+ if(!a.date||!a.time)throw Error('Choose a date and time.')
+ if(!a.id)a.id=crypto.randomUUID()
+ const old=data.appointments.find(v=>v.id===a.id)
+ a.outcomes=[...(old?.outcomes||[]),...(a.result?[{date:a.date,time:a.time,result:a.result,by:user.name}]:[])]
+ delete a.result
+ data.appointments=[a,...data.appointments.filter(v=>v.id!==a.id)]
+ const lead=data.leads.find(l=>l.id===a.leadId)
+ if(lead){
+ const next=data.appointments.filter(v=>v.leadId===lead.id&&v.status==='Follow-up').sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time))[0]
+ lead.follow=next?.date||'';lead.followTime=next?.time||''
+ }
+}
+else if(['updateTaskChecklistItem','updateTaskProgress','deleteTask'].includes(body.operation?.type)){
+ const op=body.operation,t=data.tasks.find(t=>t.id===op.taskId)
+ if(!t)throw Error('Task missing')
+ if(op.type==='deleteTask'){if(t.payment)(data.removedPayments??=[]).push(t.payment.key);if(t.status==='Completed'){const l=data.leads.find(l=>l.id===t.leadId);if(l)l.workCompletedAt=new Date().toISOString()}if(t.thread)await vlSaveThread({...t,assignees:[]},[],user);data.tasks=data.tasks.filter(x=>x.id!==t.id)}
+ else if(op.type==='updateTaskChecklistItem'){const item=t.checklist.find(x=>x.id===op.itemId);if(item)item.done=op.done}
+ else{
+ t.status=op.status;t.workLink=op.workLink;t.completedAt=t.status==='Completed'?new Date().toISOString():''
+ if(t.thread)await vlSaveThread(t,vlRoster(data),user)
+ t.updates=[{by:user.name,at:new Date().toISOString(),text:op.workUpdate,status:t.status,link:t.workLink},...(t.updates||[])]
+ }
+}
+else if(body.operation?.type==='upsertTask'){
+ const t=body.operation.task
+ if(t.assignees?.length||t.thread)await vlSaveThread(t,vlRoster(data),user)
+ data.tasks=[t,...data.tasks.filter(x=>x.id!==t.id)]
+}
+        else throw Error('This server operation is disabled in offline demo.');
+        data.taskTeam=data.team
+        
+        saveDemo();
+    }
+    user.name=data.profile?.name||user.name
+    data.hosts=[{id:'admin',name:user.name},...data.team]
+    return { data: structuredClone(data), user,settings:data.localSettings||{rev:0} };
+} if (endpoint === '/api/activity')
+    return { ok: true }; if (endpoint === '/api/studio' && body.action === 'catalog')
+    return { items: [], hosts: data.hosts }; throw Error('Live connections are disabled in offline demo.'); }
+

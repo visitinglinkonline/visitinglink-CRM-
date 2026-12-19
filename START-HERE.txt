@@ -1,0 +1,9 @@
+Visitinglink CRM | Mac startup
+
+1. Use Node.js 24. Keep the old project and database backup.
+2. Copy your configured .env.local or .env into this folder beside package.json. Both shipped templates are blank. Press Command + Shift + . in Finder to see hidden files. Keep MONGODB_URI and MONGODB_DB unchanged. Set ADMIN_USERNAME and initial ADMIN_PASSWORD. Keep the original SESSION_SECRET if available.
+3. Stop the previous dev server with Control+C. From this folder run bash Start-CRM.command in Terminal. This installs dependencies on first use and runs the local launcher.
+4. Wait for CRM CHECK and open http://127.0.0.1:3217/crm. Keep Terminal open. The launcher creates a missing session key locally. Never share .env files, passwords or connection strings.
+5. Use Control+C to stop. See README.md for production. Do not use this local launcher on Vercel.
+
+The ZIP contains source code. It does not contain customer records. Use your existing database.

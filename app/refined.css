@@ -1,0 +1,434 @@
+/* Compact surfaces shared by the CRM screens. */
+body.vl-refined {
+  --canvas: #f5f5f7;
+  --paper: #fff;
+  --ink: #1d1d1f;
+  --secondary: #61656c;
+  --line: #e3e5e9;
+  --wash: #f4f5f7;
+  --link: #0866c2;
+  --positive: #18744e;
+  --caution: #945712;
+  --negative: #b63333;
+  --system: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  --v68-ink: var(--ink);
+  --v68-text: var(--ink);
+  --v68-muted: var(--secondary);
+  --v68-surface: var(--paper);
+  --v68-line: var(--line);
+  --v68-line-strong: var(--line);
+  background: var(--canvas) !important;
+  color: var(--ink) !important;
+  font: 13px/1.45 var(--system) !important;
+  -webkit-font-smoothing: antialiased;
+  font-variant-numeric: tabular-nums;
+}
+body.vl-refined[data-theme="dark"] {
+  color-scheme: dark;
+  --canvas: #101113;
+  --paper: #1d1e21;
+  --ink: #f4f5f7;
+  --secondary: #b3b6bd;
+  --line: #34363c;
+  --wash: #282a2f;
+  --link: #80baff;
+  --positive: #76d9ac;
+  --caution: #ffc575;
+  --negative: #ff8e8e;
+}
+#vl-workspace :is(button, input, select, textarea, h1, h2, h3, h4, label, th, td, strong),
+body.vl-refined #login :is(button, input, select, label, h2, p) {
+  font-family: var(--system) !important;
+}
+#vl-workspace :focus-visible, body.vl-refined #login :focus-visible {
+  outline: 2px solid var(--link) !important;
+  outline-offset: 2px;
+}
+#vl-workspace #crm-header.top {
+  background: color-mix(in srgb, var(--paper) 95%, transparent) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+  z-index: 70 !important;
+}
+#vl-workspace #crm-header .topin.pixelappbarin, #vl-workspace main.wrap {
+  width: 100% !important;
+  max-width: 1480px !important;
+  margin: 0 auto !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 0 !important;
+}
+#vl-workspace #crm-header .topin.pixelappbarin {
+  padding: 10px clamp(16px, 3vw, 44px) !important;
+  min-height: 58px !important;
+  gap: 12px !important;
+}
+#vl-workspace main.wrap { padding: 24px clamp(16px, 3vw, 44px) 48px !important }
+#vl-workspace #crm-header .vlos-header-logo { width: 124px !important; max-height: 25px !important }
+body[data-theme="dark"] #vl-workspace #crm-header .vlos-header-logo,
+body[data-theme="dark"] #login .crm-login-logo img { filter: invert(1) !important }
+#vl-workspace #crm-header .vlos-brand { gap: 7px !important; min-width: 0 !important }
+#crm-header .crm-brand-suffix { font-size: 12px; color: var(--secondary); font-weight: 500 }
+#vl-workspace #crm-header nav.pixelnav {
+  background: var(--paper) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  gap: 3px !important;
+  padding: 3px !important;
+  scroll-padding-inline: 6px;
+}
+#vl-workspace #crm-header nav.pixelnav button[data-page] {
+  background: transparent !important;
+  color: var(--secondary) !important;
+  border: 0 !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+  transition: background-color .15s;
+}
+#vl-workspace #crm-header nav.pixelnav button[data-page] span {
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: inherit !important;
+  letter-spacing: 0 !important;
+}
+#vl-workspace #crm-header nav.pixelnav button[data-page]:hover,
+#vl-workspace #crm-header nav.pixelnav button[data-page].active {
+  background: var(--wash) !important;
+  color: var(--ink) !important;
+}
+#vl-workspace #crm-header nav.pixelnav button.active span { font-weight: 650 !important }
+#vl-workspace #crm-header nav.pixelnav button.active .vl-nav-ico { color: var(--link) !important }
+#crm-header .crm-profile-menu { font-size: 12px; color: var(--ink); flex: none }
+#crm-header .crm-profile-menu summary { padding: 7px 10px; border-color: var(--line); gap: 7px; font-weight: 550 }
+#crm-header .crm-profile-menu summary b { font-size: 10px; background: var(--link); color: var(--paper); padding: 2px 6px }
+#crm-header .crm-profile-menu[open] summary { background: var(--wash) }
+#crm-header .crm-profile-menu[open] summary svg { transform: rotate(180deg) }
+#crm-header .crm-profile-options { background: var(--paper); color: var(--ink); border-color: var(--line); box-shadow: 0 12px 36px #1018271a; border-radius: 14px }
+#crm-header .crm-profile-options button { padding: 10px 12px }
+@media (min-width: 901px) {
+  #vl-workspace #crm-header nav.pixelnav {
+    height: auto !important;
+    margin: 0 !important;
+    justify-content: safe center !important;
+    border-radius: 0 !important;
+  }
+  #vl-workspace #crm-header nav.pixelnav button[data-page] {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    height: 34px !important;
+    min-height: 34px !important;
+    padding: 0 11px !important;
+    gap: 6px !important;
+    flex-direction: row !important;
+  }
+  #vl-workspace #crm-header nav.pixelnav .vl-nav-ico { width: 15px !important; height: 15px !important; display: block !important }
+}
+@media (min-width: 1320px) {
+  #vl-workspace #crm-header .topin.pixelappbarin { flex-wrap: nowrap !important }
+  #vl-workspace #crm-header nav.pixelnav { order: 0; flex: 1 1 auto !important; min-width: 0 !important }
+}
+#vl-workspace main .softwarebar {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+#vl-workspace main .softwarebar h1, #vl-workspace .v68-page-heading h1 {
+  font-size: 22px !important;
+  line-height: 1.22 !important;
+  font-weight: 640 !important;
+  color: var(--ink) !important;
+  letter-spacing: -.035em !important;
+  margin: 0 !important;
+}
+#vl-workspace .softwarebar .v68-page-heading :is(p,span) {
+  color: var(--secondary) !important;
+  font-weight: 450 !important;
+  font-size: 11px !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#vl-workspace main .card {
+  background: var(--paper) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 15px !important;
+  color: var(--ink) !important;
+  box-shadow: 0 1px 3px #10182704 !important;
+}
+#vl-workspace main :is(.cardtitle,.teamcard h3,.panel-heading h2) {
+  font-size: 14px !important;
+  font-weight: 610 !important;
+  letter-spacing: -.015em !important;
+  color: var(--ink) !important;
+  margin: 0;
+}
+#vl-workspace :is(button.btn,button.button), #vl-workspace .softwarebar .filter {
+  font-size: 12px !important;
+  font-weight: 520 !important;
+  letter-spacing: 0 !important;
+  min-height: 34px !important;
+  height: auto !important;
+  padding: 8px 13px !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  box-shadow: none !important;
+  transform: none !important;
+  white-space: nowrap;
+}
+#vl-workspace button.btn:is(.dark,.button-primary), body.vl-refined #login #vlLoginButton {
+  background: var(--ink) !important;
+  color: var(--paper) !important;
+  border-color: transparent !important;
+}
+#vl-workspace button.btn:is(.danger,.button-danger) { color: var(--negative) !important }
+#vl-workspace button.btn:hover { filter: brightness(.95) }
+#vl-workspace button:disabled { opacity: .55; cursor: default }
+#vl-workspace .modal-backdrop { background: #12172145 !important; backdrop-filter: blur(5px) !important }
+#vl-workspace .modal-backdrop .modal, body.vl-refined #login .vlos-logincard {
+  border-radius: 19px !important;
+  border: 1px solid var(--line) !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  box-shadow: 0 16px 64px #141c3012 !important;
+  padding: 24px !important;
+}
+#vl-workspace .modal .modalhead h3 { font-size: 17px !important; color: var(--ink) !important; font-weight: 620 !important; letter-spacing: -.025em !important }
+#vl-workspace .modal .modalfoot { flex-wrap: wrap; gap: 8px; border-top: 1px solid var(--line) !important; padding-top: 16px !important }
+#vl-workspace .modal .modalfoot > div { display: flex; gap: 8px; flex-wrap: wrap }
+#vl-workspace .modal .field label, #vl-workspace .crm-finance label, body.vl-refined #login .vl-login-field label {
+  color: var(--secondary) !important;
+  font-weight: 550 !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#vl-workspace .modal :is(input:not([type=checkbox],[type=radio],[type=file]),select,textarea),
+#vl-workspace .crm-finance :is(input,select), body.vl-refined #login .vl-login-field :is(input,select) {
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 9px !important;
+  box-shadow: none !important;
+}
+#vl-workspace .modal :is(.admin-security-card,.sales-account-settings,.crm-approval) { background: var(--wash) !important; border-color: var(--line) !important }
+#vl-workspace .crm-details { font-size: 13px; gap: 13px 18px }
+#vl-workspace .crm-details dt { color: var(--secondary); font-weight: 450 }
+#vl-workspace .crm-details a, #vl-workspace .modal details summary { color: var(--link); cursor: pointer }
+#vl-workspace .modal details { padding-block: 14px; border-top: 1px solid var(--line) }
+#vl-workspace .modal [role=alert] { color: var(--negative) }
+
+/* Dashboard */
+#vl-workspace #overview .crm-kpis {
+  gap: 0;
+  overflow: hidden;
+  border-radius: 15px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+#vl-workspace #overview .crm-kpis button.card {
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 17px 21px !important;
+  gap: 5px;
+  min-height: auto !important;
+  box-shadow: none !important;
+  position: relative;
+}
+#vl-workspace #overview .crm-kpis button + button::before {
+  content: "";
+  position: absolute;
+  inset: 20% auto 20% 0;
+  width: 1px;
+  background: var(--line);
+}
+#vl-workspace #overview .crm-kpis button:hover { background: var(--wash) !important }
+#overview .crm-kpis span, .panel-heading > span, .net-row span, .monthly-panel > div:not(.panel-heading) span {
+  color: var(--secondary); font-size: 12px; font-weight: 450;
+}
+#overview .crm-kpis strong, .net-row strong { font-size: 23px; font-weight: 610; line-height: 1.25; letter-spacing: -.035em }
+#overview .overview-panels {
+  display: grid;
+  grid-template-columns: minmax(0,1.65fr) minmax(300px,1fr);
+  gap: 16px;
+  margin-bottom: 16px;
+}
+#vl-workspace #overview .overview-panels .card, #vl-workspace #overview .dashbottom .card {
+  padding: 20px !important;
+  min-width: 0;
+  margin: 0 !important;
+}
+#overview .panel-heading, #overview .monthly-panel > div, #overview .net-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+#overview .panel-heading { min-height: 22px; margin-bottom: 14px }
+#overview .panel-heading button, #vl-workspace .crm-order-list .btn.open-order {
+  background: transparent !important; border: none !important; color: var(--link) !important;
+  padding: 4px 0 !important; font-size: 12px !important; cursor: pointer; font-weight: 500;
+}
+#overview .panel-heading button:hover, #vl-workspace .crm-order-list .btn.open-order:hover { text-decoration: underline }
+#overview .net-row { justify-content: flex-start; flex-wrap: wrap; margin-bottom: 11px }
+#overview .money-legend { display: flex; flex-wrap: wrap; gap: 6px 17px; color: var(--secondary); font-size: 11px }
+#overview .money-legend i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px }
+#overview .trend-chart { padding-top: 10px }
+#overview .trend-chart svg { display: block; width: 100%; height: clamp(150px,15vw,207px); overflow: visible }
+#overview .trend-chart .dashgrid line { stroke: var(--line) !important; stroke-width: 1 }
+#overview .trend-chart .dashaxis { fill: var(--secondary) !important; font-family: var(--system) }
+#overview .activity-panel .trend-chart svg { height: 184px }
+#overview .monthly-panel > div:not(.panel-heading) { padding: 10px 0; border-top: 1px solid var(--line) }
+#overview .renewal-row {
+  display: grid; grid-template-columns: 32px minmax(0,1fr) auto;
+  align-items: center; text-align: left; width: 100%; gap: 11px;
+  border: 0; border-top: 1px solid var(--line); background: transparent; color: inherit;
+  padding: 13px 0; cursor: pointer; font-size: 13px;
+}
+#overview .renewal-row:hover strong { color: var(--link) }
+#overview .renewal-row strong { font-weight: 580; display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+#overview .renewal-row small, #overview .renewal-row time { color: var(--secondary); font-size: 11px }
+#overview .customer-initials, #vl-workspace .crm-assignee .avatar {
+  background: var(--wash) !important; color: var(--secondary) !important; display: grid;
+  place-items: center; width: 32px; height: 32px; border-radius: 50%; font-size: 11px !important; font-weight: 600;
+}
+#vl-workspace #overview .dashbottom { display: grid !important; grid-template-columns: repeat(3,minmax(0,1fr)) !important; gap: 16px !important }
+#vl-workspace #overview .dashbottom[data-finance="false"] { grid-template-columns: repeat(2,minmax(0,1fr)) !important }
+
+/* Orders and finance */
+#vl-workspace .order-tabs { display: inline-flex; gap: 2px; padding: 3px; border-radius: 11px; background: var(--line) }
+#vl-workspace .order-tabs button.btn {
+  background: transparent !important; box-shadow: none !important; color: var(--secondary) !important;
+  padding: 6px 11px !important; border: 0 !important; min-height: 29px !important; border-radius: 8px !important;
+}
+#vl-workspace .order-tabs button[aria-pressed="true"] {
+  background: var(--paper) !important; color: var(--ink) !important; box-shadow: 0 1px 3px #171c241a !important;
+}
+#vl-workspace .crm-page .actions { display: flex !important; flex-wrap: wrap !important; gap: 8px !important }
+#vl-workspace .crm-page input[type=search] { width: 222px !important; max-width: 100% !important; text-align: left !important }
+#vl-workspace .crm-page .crm-table.card { padding: 0 !important; overflow: auto !important }
+#vl-workspace .crm-table table { background: var(--paper); margin: 0; font-variant-numeric: tabular-nums }
+#vl-workspace .crm-table :is(td,th) { padding: 13px 14px; border: 0; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.42 }
+#vl-workspace .crm-table th {
+  background: var(--wash); color: var(--secondary); font-size: 11px; font-weight: 550;
+  letter-spacing: 0; text-align: left; text-transform: none;
+}
+#vl-workspace .crm-table td { color: var(--ink); font-size: 12px; background: transparent }
+#vl-workspace .crm-table td strong { font-weight: 600 }
+#vl-workspace .crm-table td small { font-size: 11px; color: var(--secondary); margin-top: 2px }
+#vl-workspace .crm-table tbody tr:last-child td { border-bottom: none }
+#vl-workspace .crm-table tbody tr:hover { background: var(--wash) }
+#vl-workspace .crm-table :is(td,th):last-child { text-align: right }
+#vl-workspace .crm-order-list td:first-child { min-width: 132px; overflow-wrap: anywhere }
+#vl-workspace .crm-order-list td:is(:nth-child(3),:nth-child(4)) { white-space: nowrap }
+#vl-workspace .crm-assignee { gap: 4px }
+#vl-workspace .crm-assignee select {
+  color: var(--ink); background: transparent; border: 1px solid transparent;
+  width: 109px; min-width: 0; text-overflow: ellipsis; padding: 6px 1px; font-size: 12px; cursor: pointer;
+}
+#vl-workspace .crm-assignee select:hover { border-color: var(--line); background: var(--paper) }
+#vl-workspace .crm-info { font-size: 16px; padding: 4px; color: var(--secondary) }
+#vl-workspace .crm-info:hover { color: var(--link) }
+#vl-workspace .order-status {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; color: var(--secondary); font-size: 11px; font-weight: 550;
+}
+.order-status::before { content: ""; width: 6px; height: 6px; background: currentColor; border-radius: 50% }
+#vl-workspace .order-status:is([data-status=active],[data-status=renewed]) { color: var(--positive) }
+#vl-workspace .order-status:is([data-status=requested],[data-status=review],[data-status=awaiting]) { color: var(--caution) }
+#vl-workspace .order-status[data-status=expired] { color: var(--negative) }
+#vl-workspace .crm-finance.card { padding: 18px 20px !important }
+.finance-totals { margin: 9px 0 0; padding-top: 15px; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(3,1fr); gap: 12px }
+.finance-totals dt { font-size: 12px; color: var(--secondary) }
+.finance-totals dd { margin: 4px 0 0; font-size: 13px; font-weight: 630; overflow-wrap: anywhere }
+#vl-workspace .teamcard .teamtop { align-items: center }
+#vl-workspace .teamcard .teamtop h3 { display: flex; align-items: center; gap: 4px }
+#vl-workspace .teamcard .teamstats, #vl-workspace .teamcard .tstat, #vl-workspace .teamcard .vl-access-badge {
+  background: var(--wash) !important; color: var(--ink) !important; border: 0 !important; box-shadow: none !important;
+}
+#vl-workspace .teamcard .teamstats { border-radius: 12px; padding: 9px }
+#vl-workspace .teamcard p, #vl-workspace .teamcard .role { color: var(--secondary) !important; font-size: 12px !important; overflow-wrap: anywhere }
+
+/* Login */
+body.vl-refined #login.login.show { background: var(--canvas) !important; padding: 16px !important }
+body.vl-refined #login .vlos-logincard { width: min(438px,100%) !important; max-width: 100% !important; animation: none !important }
+body.vl-refined #login .crm-login-logo { font-size: 16px !important; color: var(--ink) !important; margin: 8px auto 12px !important }
+body.vl-refined #login .crm-login-logo img { width: 160px }
+body.vl-refined #login .vlos-logincard p { font-size: 12px !important; font-weight: 400 !important; color: var(--secondary) !important; line-height: 1.5 !important }
+body.vl-refined #login .vl-login-switch {
+  display: grid !important; grid-template-columns: repeat(6, minmax(0,1fr)) !important;
+  background: var(--wash) !important; border-radius: 13px !important; border: 0 !important; padding: 4px !important; gap: 3px !important; margin: 18px 0 !important;
+}
+body.vl-refined #login .vl-login-switch button {
+  grid-column: span 2; color: var(--secondary) !important; background: transparent !important;
+  font-size: 12px !important; font-weight: 500 !important; border-radius: 9px !important;
+  min-height: 35px !important; padding: 7px 4px !important; border: 0 !important; box-shadow: none !important;
+}
+body.vl-refined #login .vl-login-switch button:nth-child(-n+2) { grid-column: span 3 }
+body.vl-refined #login .vl-login-switch button.active { color: var(--ink) !important; background: var(--paper) !important; box-shadow: 0 1px 4px #0002 !important }
+body.vl-refined #login .vl-login-field :is(input,select) { width: 100% !important; min-height: 42px !important; padding: 10px 40px 10px 12px !important }
+body.vl-refined #login #vlLoginButton { font-size: 13px !important; min-height: 42px !important; border-radius: 10px !important; font-weight: 550 !important }
+body.vl-refined #login .crm-login-method { color: var(--link); font-size: 12px; text-decoration: none }
+body.vl-refined #login .vl-login-error:empty { min-height: 0; margin: 0 }
+body.vl-refined #login .preview-access { background: var(--wash); color: var(--secondary) !important; padding: 9px; margin: 10px 0 18px }
+@media(max-width: 900px) {
+  #vl-workspace main.wrap { padding-bottom: calc(110px + env(safe-area-inset-bottom)) !important }
+  #vl-workspace #crm-header nav.pixelnav { padding: 7px 8px calc(7px + env(safe-area-inset-bottom)) !important; border: 1px solid var(--line) !important }
+  #vl-workspace #crm-header nav.pixelnav button[data-page] { min-height: 51px !important; height: 51px !important; gap: 3px !important }
+  #vl-workspace #crm-header nav.pixelnav .vl-nav-ico { width: 18px !important; height: 18px !important }
+  #overview .overview-panels, #vl-workspace #overview .dashbottom[data-finance] { grid-template-columns: minmax(0,1fr) !important }
+  #vl-workspace #overview .crm-kpis button.card { padding: 14px 16px !important }
+  #vl-workspace #overview .crm-kpis button:nth-child(3)::before { display: none }
+  #vl-workspace #overview .crm-kpis button:nth-child(n+3) { border-top: 1px solid var(--line) !important }
+}
+@media(max-width: 680px) {
+  #vl-workspace #crm-header .vlos-header-logo { width: 96px !important }
+  #vl-workspace #crm-header .topin.pixelappbarin { gap: 5px !important; padding-inline: 12px !important }
+  #crm-header .crm-profile-menu summary { gap: 5px; padding: 7px }
+  #crm-header .crm-profile-menu summary span:first-child { max-width: 27vw }
+  #vl-workspace main.wrap { padding: 17px 12px calc(105px + env(safe-area-inset-bottom)) !important }
+  #vl-workspace main .softwarebar h1 { font-size: 20px !important }
+  #vl-workspace .crm-page .actions { width: 100% !important; justify-content: flex-start !important }
+  #vl-workspace .crm-page .actions .order-tabs { width: 100% }
+  #vl-workspace .crm-page .actions .order-tabs button { flex: 1 }
+  #vl-workspace .crm-page input[type=search] { flex: 1; min-width: 0 !important }
+  #vl-workspace .crm-page .crm-order-list.card { background: transparent !important; border: none !important }
+  #vl-workspace .crm-order-list table, #vl-workspace .crm-order-list tbody { display: block; background: transparent }
+  #vl-workspace .crm-order-list thead { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden }
+  #vl-workspace .crm-order-list tbody tr {
+    display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px;
+    padding: 15px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper);
+  }
+  #vl-workspace .crm-order-list tbody td { display: block; padding: 0; border: none; min-width: 0; text-align: left; overflow-wrap: anywhere }
+  #vl-workspace .crm-order-list tbody td:first-child { min-width: 0; grid-column: 1; grid-row: 1 }
+  #vl-workspace .crm-order-list tbody td:nth-child(7) { grid-column: 2; grid-row: 1; text-align: right }
+  #vl-workspace .crm-order-list tbody td:nth-child(4) { grid-column: 1/-1 }
+  #vl-workspace .crm-order-list tbody td:nth-child(4)::before { content: 'Expires  '; color: var(--secondary) }
+  #vl-workspace .crm-order-list tbody td:nth-child(n+5):not(:nth-child(7)) { grid-column: 1/-1; border-top: 1px solid var(--line); padding-top: 10px }
+  #vl-workspace .crm-order-list tbody td:nth-child(5)::before { content: 'Salesperson' }
+  #vl-workspace .crm-order-list tbody td:nth-child(6)::before { content: 'Developer' }
+  #vl-workspace .crm-order-list tbody td:is(:nth-child(5),:nth-child(6)) { display: flex; flex-wrap: wrap; gap: 6px; justify-content: space-between; align-items: center }
+  #vl-workspace .crm-order-list tbody td:last-child { text-align: right }
+  #vl-workspace .crm-approval label { min-width: 0 }
+  #vl-workspace .modal-backdrop .modal { padding: 16px !important }
+  #vl-workspace .crm-details { grid-template-columns: minmax(80px,35%) 1fr; gap: 10px }
+  #vl-workspace .finance-totals { grid-template-columns: 1fr }
+  #vl-workspace .finance-totals div { display: flex; justify-content: space-between; gap: 8px; align-items: baseline }
+  #vl-workspace .trend-chart { overflow-x: auto }
+  #vl-workspace .trend-chart svg { min-width: 445px }
+}
+@media(prefers-reduced-motion: reduce) {
+  #vl-workspace *, body.vl-refined #login * { transition: none !important; animation: none !important }
+}
